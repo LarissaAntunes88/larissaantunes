@@ -1,0 +1,20 @@
+PORTFOLIO LARISSA ANTUNES
+
+DOMINIO CONFIGURADO
+https://larissa.s3tor.com/
+
+PUBLICACAO
+Publique todo o conteudo desta pasta SITE-PUBLICAR na raiz do projeto.
+Nao publique a pasta externa nem a pasta BACKEND-FORMULARIO-NAO-PUBLICAR.
+
+IDIOMAS
+Português: /
+English: /en/
+
+FORMULARIO
+O formulario ja esta conectado diretamente ao Google Apps Script no arquivo:
+assets/js/site.formfix.20260717.js
+
+Nao existe mais dependencia do arquivo form-config.js.
+
+Depois de publicar, teste em uma janela anonima. Se necessario, limpe o cache da Cloudflare.

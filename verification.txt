@@ -1,0 +1,11 @@
+VERIFICACAO DO PACOTE
+
+OK: versao em portugues
+OK: versao em ingles
+OK: SEO e hreflang
+OK: imagens otimizadas
+OK: pagina 404
+OK: headers de seguranca
+OK: formulario conectado ao Google Apps Script
+OK: endpoint incorporado ao JavaScript principal
+OK: arquivo JavaScript renomeado para evitar cache antigo

@@ -1,0 +1,40 @@
+SEGURANÇA E CACHE NA CLOUDFLARE
+================================
+
+O QUE JÁ ESTÁ NO PACOTE
+------------------------
+1. 404.html na raiz e em /en/. Isso impede que caminhos inexistentes sejam tratados como a landing page quando a hospedagem respeita páginas 404 estáticas.
+2. _headers com headers de segurança e cache apenas para CSS e JavaScript versionados. O arquivo funciona automaticamente no Cloudflare Pages.
+3. _redirects para normalizar /index.html e /en/index.html.
+4. Limites de tamanho e cooldown básico no formulário.
+5. .well-known/security.txt com um canal público para relatos de segurança.
+
+SE O SITE ESTIVER NO CLOUDFLARE PAGES
+-------------------------------------
+Publique a pasta inteira. Os arquivos _headers, _redirects e 404.html serão lidos pela plataforma. Não crie uma regra global de Cache Everything.
+
+SE O SITE ESTIVER EM OUTRA HOSPEDAGEM E APENAS PASSAR PELA CLOUDFLARE
+---------------------------------------------------------------------
+Os arquivos _headers e _redirects podem ser ignorados pelo servidor. Nesse caso, copie as políticas para as regras da Cloudflare ou para a configuração do servidor de origem. A página 404 também precisa ser configurada como resposta 404 real na hospedagem.
+
+AJUSTES PARA FAZER DEPOIS NO PAINEL DA CLOUDFLARE
+--------------------------------------------------
+1. Ative a proteção contra bots disponível no seu plano.
+2. Crie uma regra WAF para desafiar ou bloquear requisições a caminhos que não pertencem ao site, por exemplo:
+   /.env
+   /.env.backup
+   /aws_credentials.ini
+   /aws_s3_bucket
+   /.git
+   /wp-admin
+   /xmlrpc.php
+3. Crie rate limiting por comportamento. Um ponto de partida conservador é desafiar IPs que façam dezenas de requisições em poucos segundos. Revise os eventos antes de bloquear definitivamente.
+4. Em cache, prefira Respeitar headers existentes. O CSS e o JavaScript versionados já receberam cache longo no arquivo _headers; os demais arquivos seguem o comportamento padrão da plataforma.
+5. Não bloqueie países inteiros apenas com base no relatório. Prefira agente, caminho, frequência e score de bot.
+
+TESTES APÓS PUBLICAR
+--------------------
+- Abra uma URL inventada, como /teste-404-aleatorio. Ela deve mostrar a página personalizada e retornar status HTTP 404.
+- Abra /.env.backup. Ela nunca deve retornar conteúdo nem status 200.
+- Verifique no navegador se CSS, imagens, animações, formulário e troca de idioma continuam funcionando.
+- Teste os headers em uma ferramenta de inspeção de headers ou no DevTools.

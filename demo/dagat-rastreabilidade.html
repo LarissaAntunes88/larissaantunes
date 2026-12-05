@@ -1,0 +1,607 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DAGAT · demonstração de rastreabilidade</title><meta name="robots" content="noindex">
+<style>
+:root{
+  color-scheme:dark;
+  --ink:#111818; --ink-2:#161e1f; --ink-3:#1d2627; --abyss:#0f3f39; --afterglow:#272b2c;
+  --line:rgba(207,213,214,.13); --line-2:rgba(207,213,214,.24);
+  --text:#e7eae7; --text-2:#b4bab9; --text-3:#8b9192;
+  --lagoon:#4e9e9a; --lagoon-hi:#6eb9b5; --lagoon-pale:#94d1ce; --on-lagoon:#111818;
+  --alert:#ff726b; --warn:#febc67;
+  --paper:#e7eae7; --paper-2:#f0f2f0; --paper-ink:#1f2324; --paper-ink-2:#4c5253; --paper-line:rgba(39,43,44,.16); --paper-accent:#286b66;
+  --page-bg:var(--ink);
+  --display:"Oxanium","Inter",system-ui,sans-serif; --sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --gut:clamp(16px,5vw,96px); --max:1360px; --ease:cubic-bezier(.22,.61,.36,1);
+  --r-sm:6px; --r-md:10px; --r-lg:16px;
+  --g-depth:linear-gradient(155deg,#0d3530 0%,#121c1c 55%,#111617 100%);
+  --g-signal:linear-gradient(118deg,#3f8d89 0%,#4e9e9a 42%,#6eb9b5 100%);
+  --g-signal-hi:linear-gradient(118deg,#4e9e9a 0%,#6eb9b5 48%,#94d1ce 100%);
+  --g-glow:radial-gradient(ellipse at 50% 0%,rgba(78,158,154,.32),rgba(78,158,154,0) 70%);
+  --g-veil:linear-gradient(180deg,rgba(39,43,44,1) 0%,rgba(39,43,44,.35) 55%,rgba(39,43,44,0) 100%);
+}
+@font-face{font-family:"Inter";font-weight:400;font-display:swap;src:url(fonts/inter-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-weight:500;font-display:swap;src:url(fonts/inter-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-weight:600;font-display:swap;src:url(fonts/inter-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-weight:400;font-display:swap;src:url(fonts/jetbrains-mono-latin-400-normal.woff2) format("woff2")}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--page-bg);color:var(--text);font:400 15.5px/1.6 var(--sans);-webkit-font-smoothing:antialiased;transition:background-color .2s linear}
+img,svg,canvas{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4,p,ul,ol,dl,dd,figure{margin:0;padding:0}
+ul,ol{list-style:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+::selection{background:var(--lagoon);color:var(--on-lagoon)}
+:focus-visible{outline:2px solid var(--lagoon-hi);outline-offset:3px;border-radius:4px}
+html,body{background:transparent}
+body{padding:0;overflow:hidden}
+.ico{display:block}
+.demo-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px}
+.demo-bar p{font:400 12px/1 var(--mono);letter-spacing:.04em;color:var(--text-2)}
+.demo-ctl{display:flex;gap:8px}
+.demo-ctl button{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1px var(--line-2);color:var(--text);transition:background .25s}
+.demo-ctl button:hover{background:rgba(231,234,231,.08)}
+.demo-ctl svg{width:15px;height:15px}
+.console{position:relative;display:grid;grid-template-columns:224px minmax(0,1fr);max-width:1180px;margin-inline:auto;border-radius:18px;background:#15191a;box-shadow:inset 0 1px 0 rgba(207,213,214,.12),inset 0 0 0 1px rgba(207,213,214,.1),0 60px 120px -60px rgba(0,0,0,.9);overflow:hidden;font-size:12.5px;line-height:1.45;transition:grid-template-columns .65s cubic-bezier(.4,0,.2,1)}
+.console::before{content:"";position:absolute;left:15%;right:15%;top:-1px;height:1px;background:linear-gradient(90deg,transparent,rgba(110,185,181,.6),transparent);z-index:1}
+/* barra lateral */
+.console__side{display:flex;flex-direction:column;gap:12px;padding:16px 14px 14px;background:#1a2021;border-right:1px solid var(--line);min-width:0;overflow:hidden}
+.console__op{display:flex;align-items:center;margin:0 4px;font:600 14px/1.3 var(--sans);color:var(--text);white-space:nowrap}
+.console__op>.ico{flex:none;width:0;height:16px;opacity:0;color:var(--lagoon-pale);transition:width .45s,opacity .2s}
+.console__op>span{min-width:0;max-width:170px;overflow:hidden;transition:max-width .45s,opacity .2s}
+.console__op small{display:block;font:400 9px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--text-3);margin-bottom:3px}
+.console__sel{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0;padding:8px 11px;border-radius:9px;background:rgba(231,234,231,.05);box-shadow:inset 0 0 0 1px var(--line);font:500 11.5px/1.3 var(--sans);color:var(--text-2);white-space:nowrap;max-height:40px;overflow:hidden;transition:max-height .45s,opacity .2s,padding .45s,margin .45s}
+.console__sel>span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.console__sel .ico{width:13px;height:13px;flex:none;color:var(--text-3)}
+.console__nav{display:grid;gap:1px}
+.console__nav li{position:relative;display:flex;align-items:center;gap:9px;padding:7px 10px;border-radius:8px;font:500 11.5px/1.2 var(--sans);color:var(--text-3);white-space:nowrap;transition:gap .5s,padding .5s}
+.console__nav li span{min-width:0;max-width:150px;overflow:hidden;transition:max-width .5s,opacity .2s}
+.console__nav .ico{width:14px;height:14px;flex:none}
+.console__nav li.is-on{background:rgba(78,158,154,.15);color:var(--lagoon-pale)}
+.console__nav b{margin-left:auto;min-width:16px;height:15px;padding:0 4px;border-radius:999px;display:grid;place-items:center;background:rgba(255,114,107,.9);color:#1a0f0e;font:600 9px/1 var(--sans)}
+.console__grp{margin:6px 10px 0;font:400 9px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--text-3);white-space:nowrap;max-height:14px;transition:max-height .4s,opacity .2s,margin .4s}
+.console__user{margin-top:auto;display:flex;align-items:center;gap:9px;padding:10px 4px 0;border-top:1px solid var(--line);white-space:nowrap;transition:gap .5s}
+.console__user>span{min-width:0;max-width:170px;overflow:hidden;transition:max-width .45s,opacity .2s}
+.console__user i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:rgba(78,158,154,.18);color:var(--lagoon-pale);font:600 9.5px/1 var(--sans);font-style:normal}
+.console__user span{font:500 11px/1.3 var(--sans);color:var(--text-2)}
+.console__user small{display:block;font-size:9.5px;color:var(--text-3);font-weight:400}
+/* trilho: no armazém o menu reduz para ícones e o mapa ganha a largura */
+.console.is-in{grid-template-columns:58px minmax(0,1fr)}
+.console.is-in .console__side{padding-inline:13px}
+.console.is-in .console__op{margin:0 auto;width:30px;height:30px;justify-content:center;border-radius:9px;background:rgba(78,158,154,.15)}
+.console.is-in .console__op>.ico{width:16px;opacity:1}
+.console.is-in .console__op>span{max-width:0;opacity:0}
+.console.is-in .console__sel{max-height:0;opacity:0;padding-block:0;margin-top:-12px;box-shadow:none}
+.console.is-in .console__nav li{justify-content:center;gap:0;padding:8px 0}
+.console.is-in .console__nav li span{max-width:0;opacity:0}
+.console.is-in .console__nav b{position:absolute;top:3px;right:4px;min-width:7px;width:7px;height:7px;padding:0;font-size:0;overflow:hidden}
+.console.is-in .console__grp{max-height:0;opacity:0;margin-top:-12px;overflow:hidden}
+.console.is-in .console__user{justify-content:center;gap:0}
+.console.is-in .console__user>span{max-width:0;opacity:0}
+/* topo */
+.console__main{display:flex;flex-direction:column;min-width:0}
+.console__top{display:flex;align-items:center;gap:14px;padding:11px 18px;border-bottom:1px solid var(--line)}
+.console__crumb{margin-right:auto;font:600 14px/1.2 var(--sans);color:var(--text)}
+.console__crumb small{display:block;font:400 9.5px var(--mono);color:var(--text-3);margin-bottom:2px}
+.console__tabs{display:flex;gap:4px}
+.console__tabs span{position:relative;padding:7px 11px;font:500 11.5px/1 var(--sans);color:var(--text-3);white-space:nowrap}
+.console__tabs .is-on{color:var(--lagoon-pale)}
+.console__tabs .is-on::after{content:"";position:absolute;left:10px;right:10px;bottom:-11px;height:2px;border-radius:2px;background:var(--lagoon-hi)}
+.console__live{display:inline-flex;align-items:center;gap:7px;padding:6px 11px;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(110,185,181,.35);font:400 9.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--lagoon-pale)}
+.console__live i{width:6px;height:6px;border-radius:50%;background:var(--lagoon-hi);animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.25}}
+/* mapa + coluna */
+.console__row{display:grid;grid-template-columns:minmax(0,1fr) 284px;gap:12px;padding:14px 18px 18px;min-width:0}
+.cmap{display:flex;flex-direction:column;border-radius:12px;background:#161b1c;box-shadow:inset 0 0 0 1px var(--line);overflow:hidden;min-width:0}
+.cmap__area{position:relative;flex:1;min-height:0}
+.cmap__svg{display:block;width:100%;height:100%;min-height:420px}
+.cmap__path{position:absolute;left:12px;top:12px;display:flex;align-items:center;gap:6px;padding:0 12px;height:34px;border-radius:8px;background:rgba(21,26,27,.92);box-shadow:inset 0 0 0 1px var(--line-2);font:400 12px/1 var(--sans);color:#cfd5d6;z-index:3}
+.console.is-in .cmap__path{background:#272b2c;box-shadow:inset 0 0 0 1px #3e4243}
+.cmap__path .is-on{font-weight:500}
+.cmap__path .is-on{color:var(--text)}
+.cmap__path .ico{width:12px;height:12px;color:var(--text-3)}
+.cmap__lvls{position:absolute;right:12px;top:12px;display:grid;border-radius:9px;background:rgba(21,26,27,.92);box-shadow:inset 0 0 0 1px var(--line-2);overflow:hidden}
+.cmap__lvls span{padding:8px 14px;font:500 11px/1 var(--sans);color:var(--text-3);border-bottom:1px solid var(--line)}
+.cmap__lvls span:last-child{border-bottom:0}
+.cmap__lvls .is-on{background:rgba(78,158,154,.22);color:#bfe7e4}
+.cmap__tip{position:absolute;left:33%;top:13%;padding:8px 12px;border-radius:9px;background:rgba(21,26,27,.94);box-shadow:inset 0 0 0 1px rgba(110,185,181,.4),0 10px 30px -12px rgba(0,0,0,.8)}
+.cmap__tip b{display:block;font:500 11.5px/1.3 var(--sans);color:var(--text)}
+.cmap__tip span{font:400 10px/1.5 var(--mono);color:var(--text-3)}
+.cmap__alert{position:absolute;left:0;top:0;will-change:transform;display:inline-flex;align-items:center;gap:7px;padding:6px 11px;border-radius:999px;background:rgba(61,42,16,.92);box-shadow:inset 0 0 0 1px rgba(254,188,103,.45);font:500 10.5px/1 var(--sans);color:#fed9a8;white-space:nowrap;transition:opacity .4s}
+.cmap__alert .ico{width:12px;height:12px;color:#febc67}
+.cmap__chip{position:absolute;left:0;top:0;padding:4px 8px;border-radius:999px;background:rgba(21,26,27,.9);box-shadow:inset 0 0 0 1px rgba(110,168,254,.45);font:400 9.5px/1 var(--mono);color:#a9c8ff;white-space:nowrap;will-change:transform}
+/* ativo em trânsito: marcador em px, não escala com o zoom */
+.ctr-el{position:absolute;left:0;top:0;width:14px;height:14px;border-radius:50%;background:#6ea8fe;border:2px solid #cfe0ff;transform:translate(-50%,-50%);z-index:4;will-change:left,top}
+/* geocerca e marcadores (SVG): só o ponto de online pulsa, todos no mesmo ritmo */
+.cfence{fill:rgba(78,158,154,.1);stroke:#5fb6b0;stroke-width:1.3;stroke-dasharray:5 4;stroke-linejoin:round}
+.cpin{fill:#58b792}
+.cpin--halo{fill:rgba(88,183,146,.15)}
+.cpin--warn{fill:#febc67}.cpin--warnh{fill:rgba(254,188,103,.15)}
+.cpin--dot{fill:#d7f2f0;animation:cdot 2s infinite}
+@keyframes cdot{50%{opacity:.15}}
+.ctr{fill:#6ea8fe;stroke:#cfe0ff;stroke-width:1.2}
+/* cenas do mapa: geográfico e armazém, com o cursor da consulta */
+.cmap__scene{position:absolute;inset:0;opacity:1;transition:opacity .55s var(--ease)}
+.cmap__scene.is-off{opacity:0;pointer-events:none}
+.console.is-in .cmap__lvls{opacity:0;transition:opacity .4s}
+.cmap__cursor{position:absolute;left:0;top:0;width:18px;height:18px;z-index:6;opacity:0;transition:opacity .35s;pointer-events:none;will-change:transform;color:#eef2f1}
+.cmap__cursor .ico{width:18px;height:18px;fill:rgba(21,26,27,.85);filter:drop-shadow(0 2px 6px rgba(0,0,0,.65))}
+.cmap__cursor.is-show{opacity:1}
+.cmap__cursor::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:1.5px solid rgba(231,234,231,.85);opacity:0;transform:scale(.4)}
+.cmap__cursor.is-click::after{animation:cclick .55s ease-out}
+@keyframes cclick{from{opacity:.9;transform:scale(.4)}to{opacity:0;transform:scale(1.5)}}
+/* lugar no mapa geográfico (bolinha com contagem) */
+.cgeo-clu circle{fill:rgba(31,45,42,.92);stroke:#58b792;stroke-width:1.2}
+.cgeo-clu text{fill:#cdeee0;font:600 9.5px var(--sans)}
+.cgeo-clu .cpin--dot{stroke:none}
+/* armazém: componentes Map/* do design system, como estão no Figma */
+.cin{position:absolute;inset:0;background:#272b2c}
+.cin__grid{position:absolute;left:12px;top:56px;right:12px;bottom:12px;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1.05fr .82fr;gap:10px;transition:right .6s var(--ease)}
+.console.is-panel .cin__grid{right:calc(min(360px,58%) + 10px)}
+.cin__room{position:relative;border-radius:4px;background:#323637;box-shadow:inset 0 0 0 1px #3e4243}
+.cin__room--wide{grid-column:1/-1}
+.cin__lab{position:absolute;left:10px;top:8px;font:400 11px/1.3 var(--sans);color:#adb2b3;z-index:1}
+/* estantes vistas de cima: duas fileiras de baias por rua, corredor no meio */
+.cin__room:not(.cin__room--wide)::before,.cin__room:not(.cin__room--wide)::after{content:"";position:absolute;top:28px;bottom:12px;width:26%;border-radius:3px;background:repeating-linear-gradient(180deg,#2c3132 0 15px,#3e4243 15px 16px);box-shadow:inset 0 0 0 1px #3e4243}
+.cin__room:not(.cin__room--wide)::before{left:9%}
+.cin__room:not(.cin__room--wide)::after{right:9%}
+/* corredor de circulação: eixo tracejado e faixas de piso nas pontas */
+.cin__room--wide::before{content:"";position:absolute;left:5%;right:5%;top:50%;border-top:1.5px dashed rgba(173,178,179,.35)}
+.cin__room--wide::after{content:"";position:absolute;right:3.5%;top:16px;bottom:12px;width:9%;border-radius:3px;background:repeating-linear-gradient(180deg,#2c3132 0 15px,#3e4243 15px 16px);box-shadow:inset 0 0 0 1px #3e4243}
+/* Map/Lugar */
+.cplace{position:absolute;z-index:2;transform:translate(-50%,-50%);display:grid;place-items:center;min-width:34px;height:28px;padding:0 9px;border-radius:14px;background:#4e9e9a;border:2px solid #272b2c;opacity:0;scale:.6;transition:opacity .45s var(--ease),scale .5s var(--ease),border-color .25s}
+.console.is-in .cplace{opacity:1;scale:1}
+.cplace b{font:500 12px/1 var(--sans);color:#161a1b}
+.cplace>i{position:absolute;right:-4px;top:-4px;width:10px;height:10px;border-radius:50%;background:#57be6c;border:2px solid #272b2c}
+.cplace>i::before{content:"";position:absolute;inset:-5px;border-radius:50%;background:#57be6c;opacity:0;animation:cpulse 2s infinite}
+@keyframes cpulse{0%{opacity:.5;transform:scale(.4)}70%{opacity:0;transform:scale(1)}100%{opacity:0;transform:scale(1)}}
+.cplace>em{position:absolute;right:-6px;bottom:-9px;min-width:18px;height:16px;padding:0 5px;border-radius:999px;display:grid;place-items:center;background:#febc67;border:1.5px solid #272b2c;color:#161a1b;font:500 11px/1 var(--sans);font-style:normal;opacity:0;transition:opacity .3s}
+.cplace.is-sel>em,.cplace.is-hov>em{opacity:1}
+.cplace--dot{min-width:14px;height:14px;padding:0}
+.cplace--dot>i{right:-3px;top:-3px;width:8px;height:8px}
+.cplace.is-off{background:#3e4243}
+.cplace.is-off b{color:#cfd5d6}
+.cplace.is-off u{position:absolute;right:-4px;top:-4px;width:10px;height:10px;border-radius:50%;background:#676c6d;border:2px solid #272b2c}
+.cplace.is-hov{border-color:#f5f8f9}
+.cplace--geo{left:0;top:0;opacity:1;scale:1;z-index:4;transform:translate(-50%,-50%);will-change:left,top;transition:scale .3s var(--ease)}
+.cplace--geo>i{border-color:#1d2322}
+.cplace.is-sel::after{content:"";position:absolute;inset:-6px;border-radius:20px;border:1.5px solid #6eb9b5}
+/* Map/Resumo do lugar */
+.cin__res{position:absolute;left:33%;top:12%;width:278px;max-width:60%;padding:16px;border-radius:12px;background:#272b2c;box-shadow:inset 0 0 0 1px #3e4243,0 18px 50px -18px rgba(0,0,0,.85);opacity:0;transform:translateY(6px);transition:opacity .4s var(--ease),transform .45s var(--ease);pointer-events:none;z-index:3}
+.cin__res.is-show{opacity:1;transform:none}
+.cin__res small{display:block;font:400 11px/1.4 var(--sans);color:#adb2b3}
+.cin__res h4{font:600 17px/1.3 var(--sans);color:#f5f8f9;margin:2px 0 7px}
+.cin__cats{display:grid;gap:8px;margin:11px 0 0}
+.cin__cats li{display:grid;grid-template-columns:62px 1fr 24px;align-items:center;gap:10px}
+.cin__cats span{font:400 11px/1.3 var(--sans);color:#cfd5d6}
+.cin__cats i{height:6px;border-radius:3px;background:rgba(62,66,67,.6);overflow:hidden}
+.cin__cats b{display:block;height:100%;width:0;border-radius:3px;background:#17a291;transition:width .8s var(--ease)}
+.cin__res.is-show .cin__cats b{width:var(--p)}
+.cin__cats .is-other b{background:#535859}
+.cin__cats u{font:400 11px/1.3 var(--sans);color:#f5f8f9;text-decoration:none;text-align:right}
+.cin__resf{display:flex;justify-content:space-between;gap:10px;margin-top:12px}
+.cin__resf span{font:400 11px/1.4 var(--sans);color:#adb2b3}
+.cin__resf b{font:500 11px/1.4 var(--sans);color:#6eb9b5}
+/* selo "sem sinal" e linha de status (painel e resumo) */
+.cin__st{display:flex;align-items:center;gap:8px;margin-top:6px}
+.cin__st .is-on{display:inline-flex;align-items:center;gap:6px;font:400 12.5px/1 var(--sans);color:#f5f8f9}
+.cin__st .is-on i{position:relative;width:8px;height:8px;border-radius:50%;background:#57be6c}
+.cin__st .is-on i::before{content:"";position:absolute;inset:-4px;border-radius:50%;background:#57be6c;opacity:0;animation:cpulse 2s infinite}
+.cin__st em{padding:2.5px 8px;border-radius:999px;background:#372101;color:#fedbb0;font:500 10.5px/1.3 var(--sans);font-style:normal}
+.cin__st small{margin-left:auto;font:400 10.5px/1.3 var(--sans);color:#adb2b3;padding:0}
+/* Map/Painel do lugar · 360 */
+.cin__panel{position:absolute;right:0;top:0;bottom:0;width:min(360px,58%);display:flex;flex-direction:column;padding:14px 0 12px;background:#272b2c;border-left:1px solid #3e4243;transform:translateX(calc(100% + 2px));transition:transform .6s var(--ease);z-index:2}
+.console.is-panel .cin__panel{transform:none}
+.cin__ph{position:relative;padding:0 16px}
+.cin__ph small{display:block;font:400 10.5px/1.4 var(--sans);color:#adb2b3;padding-right:22px}
+.cin__x{position:absolute;right:14px;top:0;width:14px;height:14px;color:#adb2b3}
+.cin__ph h4{font:600 17px/1.3 var(--sans);color:#f5f8f9;margin:3px 0 1px}
+.cin__ph p{font:400 12px/1.5 var(--sans);color:#cfd5d6}
+.cin__search{display:flex;align-items:center;gap:9px;margin:11px 16px 9px;padding:0 12px;height:36px;border-radius:8px;background:#161a1b;box-shadow:inset 0 0 0 1px #535859;font:400 12px/1 var(--sans);color:#adb2b3}
+.cin__search .ico{width:13px;height:13px}
+.cin__cat{display:flex;align-items:center;gap:8px;padding:0 16px;height:42px;border-top:1px solid #3e4243;transition:background-color .3s}
+.console.is-cat .cin__cat{background:#323637}
+.cin__cat .ico{width:13px;height:13px;color:#adb2b3;transition:transform .3s}
+.console:not(.is-cat) .cin__cat .ico{transform:rotate(-90deg)}
+.cin__cat b{font:500 12.5px/1 var(--sans);color:#f5f8f9}
+.cin__cat em{padding:2.5px 8px;border-radius:999px;background:#372101;color:#fedbb0;font:500 10.5px/1.3 var(--sans);font-style:normal}
+.cin__cat span{margin-left:auto;font:400 11px/1 var(--sans);color:#cfd5d6}
+.cin__list{flex:1;min-height:0;overflow:hidden;display:grid;align-content:start}
+.cin__it{position:relative;display:grid;grid-template-columns:auto 1fr auto;gap:0 9px;align-items:baseline;padding:7px 16px 8px;border-bottom:1px solid rgba(62,66,67,.55);opacity:0;transform:translateY(7px);transition:opacity .45s var(--ease),transform .5s var(--ease),background-color .3s}
+.console.is-cat .cin__it{opacity:1;transform:none}
+.cin__it>i{grid-row:span 2;align-self:center;position:relative;width:8px;height:8px;border-radius:50%;background:#57be6c}
+.cin__it>i::before{content:"";position:absolute;inset:-4px;border-radius:50%;background:#57be6c;opacity:0;animation:cpulse 2s infinite}
+.cin__it.is-warn>i{background:#febc67}
+.cin__it.is-warn>i::before{content:none}
+.cin__it b{font:400 11.5px/1.4 var(--sans);color:#f5f8f9}
+.cin__it small{grid-column:2;font:400 11px/1.35 var(--sans);color:#cfd5d6}
+.cin__it>span{font:400 10.5px/1.4 var(--sans);color:#adb2b3;white-space:nowrap}
+.cin__it.is-warn>span{color:#fedbb0}
+.cin__it.is-sel{background:#072a26}
+.cin__it.is-sel::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:#4e9e9a}
+.cin__more{padding:10px 16px 0;border-top:1px solid #3e4243;font:500 12px/1 var(--sans);color:#6eb9b5}
+/* camadas, leituras e SAP */
+.console__col{display:flex;flex-direction:column;gap:12px;min-width:0}
+.clay,.cfeed,.csap{border-radius:12px;background:#1a1f20;box-shadow:inset 0 0 0 1px var(--line)}
+.clay{padding-bottom:12px}
+.clay h3,.cfeed h3,.csap h3{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font:400 9.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--text-3);padding:12px 14px 7px}
+.cfeed h3 b{font:400 9.5px var(--mono);letter-spacing:.02em;text-transform:none;color:var(--lagoon-pale);font-variant-numeric:tabular-nums}
+.clay__sw{display:grid;gap:3px;padding:0 14px;margin-bottom:4px}
+.clay__sw li{display:flex;align-items:center;gap:9px;font:500 11.5px/1.3 var(--sans);color:var(--text-3);padding:4px 0}
+.clay__sw i{width:26px;height:15px;border-radius:999px;background:rgba(231,234,231,.14);position:relative;flex:none;transition:background-color .2s}
+.clay__sw i::after{content:"";position:absolute;left:2px;top:2px;width:11px;height:11px;border-radius:50%;background:#aab0b0;transition:transform .2s}
+.clay__sw .is-on{color:var(--text-2)}
+.clay__sw .is-on i{background:var(--lagoon)}
+.clay__sw .is-on i::after{transform:translateX(11px);background:#eaf4f3}
+.clay__leg{display:grid;gap:4px;padding:0 14px}
+.clay__leg li{display:flex;align-items:center;gap:8px;font:400 11px/1.5 var(--sans);color:var(--text-3)}
+.clay__leg li::before{content:"";width:7px;height:7px;border-radius:50%}
+.clay__leg .leg-0::before{background:#58b792}
+.clay__leg .leg-1::before{background:#6ea8fe}
+.clay__leg .leg-2::before{background:#febc67}
+.cfeed{flex:1;display:flex;flex-direction:column;min-height:0}
+.feed{flex:1;min-height:0;overflow:hidden;padding:0 14px;mask-image:linear-gradient(180deg,#000 72%,transparent)}
+.feed li{display:grid;grid-template-columns:auto 1fr;gap:2px 9px;padding:7px 0;border-bottom:1px solid var(--line);font:400 10.5px/1.5 var(--mono);color:var(--text-2);animation:in .6s var(--ease)}
+.feed time{color:var(--text-3)}
+.feed b{font-weight:500;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.feed span{grid-column:2;color:var(--text-3)}
+.feed .ok{color:var(--lagoon-pale)}
+.feed .warn{color:#fecd8d}
+.sap{padding:0 14px 12px;font:400 10.5px/1.7 var(--mono);color:var(--text-2);min-height:58px}
+.sap li{display:flex;justify-content:space-between;gap:10px;animation:in .6s var(--ease)}
+.sap li span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sap li span:last-child{color:#7ecfa9}
+@keyframes in{from{opacity:0;transform:translateY(-6px)}}
+@media (max-width:1120px){.console{grid-template-columns:200px minmax(0,1fr)}}
+@media (max-width:980px){
+  .console{grid-template-columns:1fr;font-size:12px}
+  .console.is-in{grid-template-columns:1fr}
+  .console__side{display:none}
+  .console__row{grid-template-columns:1fr}
+  .console__col{display:grid;grid-template-columns:1fr 1fr;align-items:start}
+  .clay{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;padding-bottom:10px}
+  .cmap__area{flex:none;height:380px}
+  .feed{max-height:200px}
+}
+@media (max-width:560px){
+  .console__top{flex-wrap:wrap;gap:8px 10px}
+  .console__tabs{order:3}
+  .console__col{grid-template-columns:1fr}
+  .clay{grid-template-columns:1fr}
+  .cmap__tip{left:6%;top:21%;max-width:46%}
+  .cin__panel{left:0;right:0;top:auto;bottom:0;width:auto;height:66%;border-left:0;border-top:1px solid #3e4243;transform:translateY(calc(100% + 4px))}
+  .console.is-panel .cin__panel{transform:none}
+  .console.is-panel .cin__grid{right:12px}
+  .cin__grid{grid-template-rows:1.2fr .72fr}
+  .cin__res{left:6%;top:10%}
+  .cmap__lvls span{padding:7px 11px}
+  .cmap__area{flex:none;height:340px}
+}
+.console{max-width:none;margin:0}
+</style></head><body>
+<div class="demo-bar"><p>Demonstração da plataforma</p><div class="demo-ctl">
+<button type="button" id="dPause" aria-label="Pausar demonstração"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button>
+<button type="button" id="dRestart" aria-label="Recomeçar demonstração"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
+</div></div>
+    <div class="console" id="console" role="img" aria-label="Tela de mapas da plataforma DAGAT: geocerca com itens localizados, um ativo em trânsito e leituras chegando em tempo real (simulação)">
+      <aside class="console__side" aria-hidden="true">
+        <p class="console__op"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.07 4.93A10 10 0 0 0 6.99 3.34" /> <path d="M4 6h.01" /> <path d="M2.29 9.62A10 10 0 1 0 21.31 8.35" /> <path d="M16.24 7.76A6 6 0 1 0 8.23 16.67" /> <path d="M12 18h.01" /> <path d="M17.99 11.66A6 6 0 0 1 15.77 16.67" /> <circle cx="12" cy="12" r="2" /> <path d="m13.41 10.59 5.66-5.66" /></svg><span><small>Produto</small>Rastreamento</span></p>
+        <p class="console__sel"><span>Complexo · Rio de Janeiro</span> <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></p>
+        <ul class="console__nav">
+          <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="9" x="3" y="3" rx="1" /> <rect width="7" height="5" x="14" y="3" rx="1" /> <rect width="7" height="9" x="14" y="12" rx="1" /> <rect width="7" height="5" x="3" y="16" rx="1" /></svg><span>Painel inicial</span></li>
+          <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L12 19v-5.5l-5-3-4.03 2.42Z" /> <path d="m7 16.5-4.74-2.85" /> <path d="m7 16.5 5-3" /> <path d="M7 16.5v5.17" /> <path d="M12 13.5V19l3.97 2.38a2 2 0 0 0 2.06 0l3-1.8a2 2 0 0 0 .97-1.71v-3.24a2 2 0 0 0-.97-1.71L17 10.5l-5 3Z" /> <path d="m17 16.5-5-3" /> <path d="m17 16.5 4.74-2.85" /> <path d="M17 16.5v5.17" /> <path d="M7.97 4.42A2 2 0 0 0 7 6.13v4.37l5 3 5-3V6.13a2 2 0 0 0-.97-1.71l-3-1.8a2 2 0 0 0-2.06 0l-3 1.8Z" /> <path d="M12 8 7.26 5.15" /> <path d="m12 8 4.74-2.85" /> <path d="M12 13.5V8" /></svg><span>Recursos</span></li>
+          <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" /> <path d="M15 18H9" /> <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14" /> <circle cx="17" cy="18" r="2" /> <circle cx="7" cy="18" r="2" /></svg><span>Envio e recebimento</span></li>
+          <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2" /> <path d="M17 3h2a2 2 0 0 1 2 2v2" /> <path d="M21 17v2a2 2 0 0 1-2 2h-2" /> <path d="M7 21H5a2 2 0 0 1-2-2v-2" /> <path d="M7 12h10" /></svg><span>Atendimento em mesa</span></li>
+          <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z" /> <circle cx="7.5" cy="7.5" r=".5" fill="currentColor" /></svg><span>Etiquetas</span></li>
+          <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.268 21a2 2 0 0 0 3.464 0" /> <path d="M22 8c0-2.3-.8-4.3-2-6" /> <path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" /> <path d="M4 2C2.8 3.7 2 5.7 2 8" /></svg><span>Alertas e eventos</span><b>12</b></li>
+          <li class="is-on"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z" /> <path d="M15 5.764v15" /> <path d="M9 3.236v15" /></svg><span>Mapas</span></li>
+          <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /> <path d="M3 3v5h5" /> <path d="M12 7v5l4 2" /></svg><span>Auditoria</span></li>
+        </ul>
+        <p class="console__grp">Administração</p>
+        <ul class="console__nav"><li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <path d="M16 3.128a4 4 0 0 1 0 7.744" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <circle cx="9" cy="7" r="4" /></svg><span>Usuários e perfis</span></li><li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" /> <circle cx="12" cy="12" r="3" /></svg><span>Configurações</span></li>
+        </ul>
+        <p class="console__user"><i>TA</i><span>Turno A<small>Uma conta, quatro produtos</small></span></p>
+      </aside>
+      <div class="console__main">
+        <header class="console__top" aria-hidden="true">
+          <p class="console__crumb"><small data-cr="geo">Rastreamento / Mapas / Geográfico</small><small data-cr="in" hidden>Rastreamento / Mapas / Interno</small>Mapas</p>
+          <div class="console__tabs"><span data-tab="geo" class="is-on">Geográfico</span><span data-tab="in">Interno</span></div>
+          <span class="console__live"><i></i>Demonstração</span>
+        </header>
+        <div class="console__row">
+          <div class="cmap" aria-hidden="true">
+            <div class="cmap__area">
+              <div class="cmap__scene" data-scene="geo">
+                <svg class="cmap__svg" viewBox="60 30 640 360" preserveAspectRatio="xMidYMid slice" id="cmap-svg">
+                  <g class="cmap__base">
+<path d="M750 -35H0V465H750V-35Z" fill="#161A1B"/>
+<path d="M266.25 20L288.125 16.875L289.375 28.125L296.25 31.875L285.625 81.875L232.5 93.125L220.625 104.375L201.25 91.25L203.125 80.625L195 75.625L183.125 45.625L189.375 39.375L186.875 25.625L194.375 26.25L206.875 21.875L210 15.625L230.625 10.625L232.5 13.125L235.625 10L246.875 15L251.25 6.25L266.25 20Z" fill="#272B2C" stroke="#3E4243" stroke-width="0.625"/>
+<path d="M401.875 -35L390 -5L395.625 1.25L400.625 30L396.875 29.375L390.625 38.125L393.75 48.125L402.5 54.375L398.75 60L388.125 65L379.375 60L381.875 65L375.625 66.25L370.625 71.875L372.5 75.625L362.5 83.125L356.25 81.25L361.25 85.625L343.75 98.75L345 101.25L337.5 108.75L338.75 113.75L327.5 129.375L328.125 137.5L325 139.375L316.25 135.625L308.75 126.875L302.5 131.25L295.625 128.75L286.25 131.25L285.625 81.875L296.25 31.875L289.375 28.125L288.125 16.875L266.25 20L251.25 6.25V0L241.875 -7.5L221.875 -16.25L215.625 -25L221.875 -35H401.875Z" fill="#272B2C" stroke="#3E4243" stroke-width="0.625"/>
+<path d="M706.875 -35L703.75 -26.25L698.125 -25L701.25 -20.625L696.25 -18.125L698.75 -8.75L683.125 14.375H676.875L677.5 19.375L668.125 20.625L667.5 28.75L658.75 35.625L651.875 38.125L649.375 47.5L645 45.625L637.5 55L633.75 50.625L620 51.25L606.25 37.5L598.75 41.25L597.5 48.125L585 48.75L577.5 39.375L576.875 32.5L580.625 27.5H586.25L576.875 20L580.625 13.75L574.375 9.375L572.5 12.5L568.75 6.25L571.25 -0.625H576.875L584.375 -15L590 -16.25L590.625 -30L593.125 -35H706.875Z" fill="#272B2C" stroke="#3E4243" stroke-width="0.625"/>
+<path d="M750 203.75L744.375 206.875L725 201.25L704.375 147.5L700.625 146.875L691.875 150L668.125 124.375L670.625 103.125L666.875 96.25L660.625 95.625L648.75 84.375L621.875 75L614.375 58.75L610.625 62.5L601.25 61.25L594.375 68.125L585.625 66.875L581.875 57.5L585 48.75L597.5 48.125L598.75 41.25L606.25 37.5L620 51.25L633.75 50.625L637.5 55L645 45.625L649.375 47.5L651.875 38.125L658.75 35.625L667.5 28.75L668.125 20.625L677.5 19.375L676.875 14.375H683.125L698.75 -8.75L696.25 -18.125L701.25 -20.625L698.125 -25L726.875 -35H750V203.75Z" fill="#272B2C" stroke="#3E4243" stroke-width="0.625"/>
+<path d="M65 -31.25L71.875 -26.25L85 -26.875L75.625 -11.875L68.75 -10L63.125 -3.125L62.5 10L34.375 13.125L22.5 5.625L16.25 13.125H10L0 30.625V-35H66.25L65 -31.25Z" fill="#272B2C" stroke="#3E4243" stroke-width="0.625"/>
+<path d="M590.625 -30L590 -16.25L584.375 -15L576.875 -0.625004H571.25L568.75 6.25L562.5 10.625L558.125 2.5L556.25 6.25L547.5 7.5L527.5 -2.5L520.625 6.25L505.625 8.125L506.875 16.25L500 9.375L501.875 15L496.875 18.125L496.25 28.75L486.25 36.875L480 37.5L471.875 30H461.875L450 33.125L448.125 37.5L433.125 43.75L399.375 51.25L393.75 48.125L390.625 38.125L396.875 29.375L400.625 30L395.625 1.25L390 -5L401.875 -35H593.125L590.625 -30Z" fill="#272B2C" stroke="#3E4243" stroke-width="0.625"/>
+<path d="M734.375 307.5L692.5 316.25L617.5 310.625L600.625 313.125L598.125 318.125L588.75 312.5L590 301.25L612.5 281.25L620 278.75L636.875 255.625L656.25 245L656.875 227.5L688.125 216.875L708.75 212.5L725 201.25L744.375 206.875L750 203.75V305.625L734.375 307.5Z" fill="#272B2C" stroke="#3E4243" stroke-width="0.625"/>
+<path d="M206.875 120.625L180.625 138.125L169.375 155.625L148.125 172.5L133.75 161.25L128.125 146.25L123.75 146.875L126.25 131.875L140.625 128.75L142.5 116.875L146.875 115.625L150 110L155 111.875L184.375 93.125L194.375 91.25L198.125 95H206.25L220.625 104.375L206.875 120.625Z" fill="#272B2C" stroke="#3E4243" stroke-width="0.625"/>
+<path d="M160 181.875L148.125 172.5L169.375 155.625L180.625 138.125L206.875 120.625L225.625 143.75L203.125 151.25L191.875 165.625L160 181.875Z" fill="#272B2C" stroke="#3E4243" stroke-width="0.625"/>
+<path d="M603.75 227.5L621.25 223.75L625 229.375L625.625 248.125L631.25 254.375L636.875 243.125L656.875 236.875L656.25 245L636.875 255.625L620 278.75L612.5 281.25L590 301.25L588.75 312.5L598.125 318.125L588.75 316.875L588.125 322.5L584.375 323.125L581.25 318.125L573.125 316.25L560.625 325V319.375L566.25 314.375L558.75 303.75L530.625 295.625L502.5 293.75L499.375 291.875L500 286.25L493.75 285.625L496.25 276.875L478.125 278.125L486.875 273.75L489.375 261.25H493.125L497.5 270L500.625 268.125L499.375 271.25L505 276.875L511.25 274.375L518.125 264.375L516.875 252.5L502.5 253.75L496.875 241.875L489.375 242.5L482.5 248.75L476.875 239.375L488.75 231.25L487.5 220.625H480V215L483.75 211.25L491.25 212.5L493.125 217.5L498.125 216.25L501.875 201.875L510 190.625L561.875 208.75L583.125 210.625L603.75 227.5Z" fill="#272B2C" stroke="#3E4243" stroke-width="0.625"/>
+<path d="M215.625 -25L221.875 -16.25L241.875 -7.5L251.25 0V6.25L246.875 15L235.625 10L232.5 13.125L230.625 10.625L210 15.625L206.875 21.875L194.375 26.25L186.875 25.625L189.375 39.375L183.125 45.625L195 75.625L203.125 80.625L201.25 91.25L206.25 95H198.125L194.375 91.25L184.375 93.125L155 111.875L150 110L146.875 115.625L142.5 116.875L140.625 128.75L126.25 131.875L123.75 146.875L43.75 163.75L31.875 170L26.875 193.75L23.125 190.625L0 195V92.5L3.125 89.375L7.5 73.125L18.125 72.5L22.5 78.75L37.5 80L50.625 78.125L60 83.75L84.375 76.875L86.875 63.125L76.875 60L81.25 40.625L77.5 38.125L84.375 30L83.125 25.625L97.5 15.625H104.375L105 11.875L85 9.375L77.5 0.625L63.125 -1.25L68.75 -10L75.625 -11.875L85 -26.875L71.875 -26.25L65 -31.25L66.25 -35H221.875L215.625 -25Z" fill="#272B2C" stroke="#3E4243" stroke-width="0.625"/>
+<path d="M105 11.875L104.375 15.625H97.5L83.125 25.625L84.375 30L77.5 38.125L81.25 40.625L76.875 60L86.875 63.125L84.375 76.875L60 83.75L50.625 78.125L37.5 80L22.5 78.75L18.125 72.5L7.5 73.125L3.125 89.375L0 92.5V30.625L10 13.125H16.25L22.5 5.625L34.375 13.125L62.5 10L63.125 -1.25L77.5 0.625L85 9.375L105 11.875Z" fill="#272B2C" stroke="#3E4243" stroke-width="0.625"/>
+<path d="M59.375 430L55.625 431.25L57.5 427.5L59.375 430ZM110.625 413.125L105 414.375L107.5 408.125L110.625 413.125ZM313.125 384.375L308.75 385L311.875 382.5L313.125 384.375ZM316.875 376.875L317.5 379.375H315L316.875 376.875ZM336.875 376.25L339.375 374.375L340 375.625L338.75 376.25H336.875ZM348.125 153.125L360 168.125L370.625 174.375L373.75 191.25L376.25 196.25L372.5 202.5L377.5 211.25L385 205.625L389.375 210L391.875 207.5L396.875 210.625L405.625 202.5L413.75 210.625L403.75 222.5L406.25 228.75L425 223.75L434.375 226.875L433.125 230.625L435.625 227.5L435 231.25L440 228.75L446.875 231.25L442.5 233.75L446.875 235.625L437.5 231.875L445.625 240.625H452.5L453.125 249.375L457.5 250L452.5 255L445.625 251.25L441.875 254.375L443.75 257.5L445.625 254.375L447.5 260L443.75 270.625L446.25 276.875L440.625 283.125H435L433.75 287.5L444.375 291.875L451.875 282.5L462.5 277.5L458.75 282.5L463.75 290L450 294.375L454.375 297.5L453.75 301.875L455.625 305L446.875 304.375L432.5 313.125L427.5 323.75L433.125 328.125L423.75 333.125L393.125 331.25L371.875 345L340.625 346.875L330 353.125V360.625L319.375 361.25L321.875 355.625L314.375 352.5L310 344.375L304.375 340L296.25 340.625L293.125 333.125L282.5 332.5L273.75 324.375L252.5 315L240.625 317.5L234.375 315L223.125 325.625L213.75 316.25L211.25 320.625L214.375 327.5L211.25 322.5L202.5 330L205 328.75V331.875L210 335L226.875 330.625L228.75 335L225 336.875L228.125 337.5L231.25 332.5L229.375 325L236.25 320L266.875 321.25L271.875 326.875L259.375 327.5L266.875 330L270 335L265 336.875L258.75 332.5L256.875 336.25L292.5 339.375L293.75 343.75H299.375L305 350L320.625 356.25L310.625 360.625L258.125 355L174.375 366.875L152.5 375L148.125 379.375L149.375 383.75L145 378.125L124.375 380.625L112.5 388.75L110.625 394.375L83.125 398.75L81.875 403.125L70 410L66.875 419.375L69.375 421.875L65.625 425L61.875 422.5L47.5 421.875L51.25 420V411.25L42.5 404.375L25 399.375L0 400V378.75L5.625 376.875L14.375 380.625L16.875 386.25L51.25 400.625L51.875 412.5L60.625 401.25L62.5 395.625L56.25 392.5L55.625 400.625L47.5 396.25L39.375 385.625L40 389.375L31.875 381.25H34.375L25.625 378.125L20.625 368.125L0 355V195L23.125 190.625L26.875 193.75L31.875 170L43.75 163.75L128.125 146.25L133.75 161.25L160 181.875L191.875 165.625L203.125 151.25L240 140L258.125 132.5L288.75 131.25L295.625 128.75L302.5 131.25L308.75 126.875L316.25 135.625L325 139.375L328.125 137.5L332.5 146.875L341.875 140.625L340 148.75L348.125 153.125ZM390 190L405.625 191.875L395 194.375L400.625 200L398.75 204.375L394.375 203.75L393.125 199.375L382.5 200L381.875 195.625L378.125 195L379.375 191.25L373.125 168.75L380 171.25L386.25 168.125L393.125 173.125V180.625L390 173.125L382.5 178.75L390 190ZM416.25 420L420.625 415.625L423.75 420L421.875 422.5L416.25 420ZM464.375 406.875L471.25 413.75L466.875 413.125L464.375 406.875ZM416.25 383.125L406.25 386.875L407.5 384.375L411.875 383.75L417.5 380.625L416.25 383.125ZM423.75 373.125L419.375 372.5L423.125 370.625L423.75 373.125ZM413.125 371.875L411.875 373.125L408.125 371.875L411.875 371.25L413.125 371.875ZM439.375 150.625L448.75 151.25L441.25 162.5L438.125 155L429.375 165L423.125 150.625L410.625 150L405.625 145L388.75 150.625L373.125 164.375L366.875 160.625L368.125 156.25L356.875 150L351.875 138.75L356.25 133.125L363.75 137.5L371.25 136.875L371.875 129.375L385.625 116.25V110.625L396.875 113.75L406.875 123.125L424.375 125L425 115L431.875 108.75L436.25 110L439.375 104.375L441.875 103.125L443.125 110.625L448.75 104.375L456.875 105.625L457.5 114.375L432.5 133.125L436.875 135.625L439.375 150.625ZM510.625 78.75L505.625 85L510.625 91.25L505 96.875L500 93.75L503.75 85L501.25 79.375L505 73.125L508.75 73.75L510.625 78.75Z" fill="#272B2C"/>
+<path d="M614.375 58.75L621.875 75L648.75 84.375L660.625 95.625L666.875 96.25L670.625 103.125L668.125 124.375L691.875 150L700.625 146.875L704.375 147.5L725 201.25L708.75 212.5L688.125 216.875L656.875 227.5V236.875L636.875 243.125L631.25 254.375L625.625 248.125L625 229.375L621.25 223.75L603.75 227.5L583.125 210.625L561.875 208.75L510 190.625L519.375 172.5L516.25 166.25L517.5 158.125L532.5 149.375L546.875 131.875L534.375 128.125L531.875 115L543.125 106.875L545 95.625L550.625 90L583.125 71.875L585.625 66.875L594.375 68.125L601.25 61.25L610.625 62.5L614.375 58.75Z" fill="#272B2C" stroke="#3E4243" stroke-width="0.625"/>
+<path d="M286.25 131.25L258.125 132.5L240 140L225.625 143.75L206.875 120.625L232.5 93.125L285.625 81.875L286.25 131.25Z" fill="#272B2C" stroke="#3E4243" stroke-width="0.625"/>
+</g>
+                  <g id="cmap-fence"></g>
+                  <g id="cmap-fx"></g>
+                  <g id="cmap-pins"></g>
+                </svg>
+                <div class="cmap__tip"><b>Geocerca Pátio Norte</b><span>Regra: avisar quando um item sair</span></div>
+                <div class="cmap__alert" data-c-alert><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /></svg>Bomba BC-40 fora da geocerca</div>
+                <div class="cmap__chip" data-c-transit>PAL-0482 · em trânsito</div>
+                <span class="ctr-el" data-c-trdot></span>
+                <span class="cplace cplace--geo" data-c-clu><b>230</b><i></i></span>
+                <span class="cplace cplace--dot cplace--geo" data-c-gp="0"><i></i></span>
+                <span class="cplace cplace--dot cplace--geo" data-c-gp="1"><i></i></span>
+                <span class="cplace cplace--dot cplace--geo" data-c-gp="2"><i></i></span>
+              </div>
+              <div class="cmap__scene is-off" data-scene="in">
+                <div class="cin">
+                  <div class="cin__grid">
+                    <div class="cin__room">
+                      <span class="cin__lab">F12</span>
+                      <span class="cplace cplace--dot" style="left:22%;top:34%"><i></i></span>
+                      <span class="cplace" style="left:78%;top:62%"><b>14</b><i></i></span>
+                    </div>
+                    <div class="cin__room">
+                      <span class="cin__lab">F13</span>
+                      <span class="cplace" data-c-f13 style="left:22%;top:44%"><b>120</b><i></i><em>2</em></span>
+                      <span class="cplace cplace--dot" style="left:78%;top:26%"><i></i></span>
+                      <span class="cplace cplace--dot" style="left:78%;top:72%"><i></i></span>
+                    </div>
+                    <div class="cin__room">
+                      <span class="cin__lab">F14</span>
+                      <span class="cplace" style="left:78%;top:40%"><b>36</b><i></i></span>
+                      <span class="cplace cplace--dot" style="left:22%;top:72%"><i></i></span>
+                    </div>
+                    <div class="cin__room cin__room--wide">
+                      <span class="cin__lab">Corredor</span>
+                      <span class="cplace is-off" style="left:12%;top:40%"><b>8</b><u></u></span>
+                      <span class="cplace" style="left:50%;top:64%"><b>22</b><i></i></span>
+                      <span class="cplace cplace--dot" style="left:92%;top:34%"><i></i></span>
+                    </div>
+                  </div>
+                  <aside class="cin__res" data-c-res>
+                    <small>Caixa CX-0412 · Rua F13-01</small>
+                    <h4>120 itens aqui</h4>
+                    <p class="cin__st"><span class="is-on"><i></i>118 online</span><em>2 sem sinal</em></p>
+                    <ul class="cin__cats">
+                      <li><span>Válvulas</span><i><b style="--p:100%"></b></i><u>48</u></li>
+                      <li><span>Flanges</span><i><b style="--p:75%"></b></i><u>36</u></li>
+                      <li><span>Juntas</span><i><b style="--p:50%"></b></i><u>24</u></li>
+                      <li class="is-other"><span>Outros</span><i><b style="--p:25%"></b></i><u>12</u></li>
+                    </ul>
+                    <p class="cin__resf"><span>há 1 min</span><b>Clique para ver todos</b></p>
+                  </aside>
+                  <aside class="cin__panel" data-c-panel>
+                    <header class="cin__ph">
+                      <small>Armazém A · Rua F13 · F13-01</small><svg class="ico cin__x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></svg>
+                      <h4>Caixa CX-0412</h4>
+                      <p>120 itens · 4 categorias</p>
+                      <p class="cin__st"><span class="is-on"><i></i>118 online</span><em>2 sem sinal</em><small>há 1 min</small></p>
+                    </header>
+                    <div class="cin__search"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /></svg>Buscar categoria ou item</div>
+                    <div class="cin__cat"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg><b>Válvulas</b><em>1 sem sinal</em><span>48</span></div>
+                    <ol class="cin__list">
+                      <li class="cin__it is-warn"><i></i><b>VLV-0421</b><span>sem sinal há 3 h</span><small>Válvula esfera 4&#34;</small></li>
+                      <li class="cin__it is-on"><i></i><b>VLV-0406</b><span>há 1 min</span><small>Válvula gaveta 6&#34;</small></li>
+                      <li class="cin__it is-on"><i></i><b>VLV-0409</b><span>há 1 min</span><small>Válvula gaveta 6&#34;</small></li>
+                      <li class="cin__it is-on" data-c-sel><i></i><b>VLV-0412</b><span>há 1 min</span><small>Válvula gaveta 6&#34;</small></li>
+                      <li class="cin__it is-on"><i></i><b>VLV-0418</b><span>há 2 min</span><small>Válvula esfera 4&#34;</small></li>
+                    </ol>
+                    <p class="cin__more">Mostrar mais 43</p>
+                  </aside>
+                </div>
+              </div>
+              <div class="cmap__path" data-path="geo"><span>Rio de Janeiro</span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg><span class="is-on">Complexo</span></div>
+              <div class="cmap__path" data-path="in" hidden><span>Armazém A</span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg><span>Rua F</span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg><span class="is-on">Lugares</span></div>
+              <div class="cmap__lvls"><span>Região</span><span class="is-on">Site</span><span>Prédio</span><span>Andar</span></div>
+              <div class="cmap__cursor" data-c-cursor><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.037 4.688a.495.495 0 0 1 .651-.651l16 6.5a.5.5 0 0 1-.063.947l-6.124 1.58a2 2 0 0 0-1.438 1.435l-1.579 6.126a.5.5 0 0 1-.947.063z" /></svg></div>
+            </div>
+          </div>
+          <div class="console__col" aria-hidden="true">
+            <div class="clay">
+              <h3>Camadas</h3>
+              <ul class="clay__sw"><li class="is-on"><i></i>Itens</li><li class="is-on"><i></i>Geocercas</li><li><i></i>Gateways</li></ul>
+              <h3>Legenda</h3>
+              <ul class="clay__leg"><li class="leg-0">Localizado</li><li class="leg-1">Em trânsito</li><li class="leg-2">Atenção</li></ul>
+            </div>
+            <div class="cfeed">
+              <h3>Leituras <b><span data-c-reads>18.204</span> hoje</b></h3>
+              <ol class="feed" id="feed"></ol>
+            </div>
+            <div class="csap">
+              <h3>Integração SAP</h3>
+              <ol class="sap" id="sap"></ol>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+<script>
+(function(){'use strict';
+const $ = (s, el) => (el || document).querySelector(s);
+const $$ = (s, el) => Array.from((el || document).querySelectorAll(s));
+const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const lang = 'pt';
+window.__paused = false;
+const pb = $('#dPause'), PAUSE = pb.innerHTML, PLAY = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 7 5.5z"/></svg>';
+pb.addEventListener('click', () => { window.__paused = !window.__paused; pb.innerHTML = window.__paused ? PLAY : PAUSE; pb.setAttribute('aria-label', window.__paused ? 'Continuar demonstração' : 'Pausar demonstração'); document.body.classList.toggle('paused', window.__paused); });
+$('#dRestart').addEventListener('click', () => { window.__restart = true; if (window.__paused) pb.click(); });
+  const con = $('#console');
+  if (con) {
+    const svg = $('#cmap-svg', con), area = svg.closest('.cmap__area');
+    const feed = $('#feed', con), sap = $('#sap', con), NS = 'http://www.w3.org/2000/svg';
+    const el = (n, a, p) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); p.appendChild(e); return e; };
+    const gFence = $('#cmap-fence', con), gFx = $('#cmap-fx', con), gPins = $('#cmap-pins', con);
+    // geocerca: hexágono irregular como no padrão do Figma
+    const FENCE = [[300, 118], [392, 98], [458, 134], [462, 216], [386, 266], [299, 236]];
+    const fence = el('polygon', { points: FENCE.map((p) => p.join(',')).join(' '), 'class': 'cfence' }, gFence);
+    const inFence = (x, y) => { let c = false; for (let i = 0, j = FENCE.length - 1; i < FENCE.length; j = i++) { const [xi, yi] = FENCE[i], [xj, yj] = FENCE[j];
+      if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; } return c; };
+    // itens localizados dentro da cerca; o armazém é o lugar com contagem (alvo da consulta)
+    const pins = [[344, 158], [334, 186], [360, 246]].map(([x, y], i) => ({ x, y, el: $('[data-c-gp="' + i + '"]', con) }));
+    const CLU = [378, 218];
+    const cluEl = $('[data-c-clu]', con);
+    const WA = [338, 330];
+    el('circle', { cx: WA[0], cy: WA[1], r: 9, 'class': 'cpin--warnh' }, gPins);
+    el('circle', { cx: WA[0], cy: WA[1], r: 4.4, 'class': 'cpin--warn' }, gPins);
+    // ativo em trânsito: percorre o pátio, sai da geocerca e volta
+    const ROUTE = [[352, 168], [368, 184], [380, 204], [398, 214], [414, 228], [420, 244], [404, 262], [380, 286], [352, 306], [326, 296], [314, 262], [318, 228], [330, 196], [340, 178]];
+    const trEl = $('[data-c-trdot]', con);
+    const chip = $('[data-c-transit]', con), alertEl = $('[data-c-alert]', con);
+    const segL = []; let totL = 0;
+    for (let i = 0; i < ROUTE.length; i++) { const a = ROUTE[i], b = ROUTE[(i + 1) % ROUTE.length]; const l = Math.hypot(b[0] - a[0], b[1] - a[1]); segL.push(l); totL += l; }
+    const posAt = (t) => { let d = t * totL, i = 0; while (d > segL[i]) { d -= segL[i]; i = (i + 1) % ROUTE.length; }
+      const a = ROUTE[i], b = ROUTE[(i + 1) % ROUTE.length], k = d / segL[i]; return [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k]; };
+    // leituras e SAP
+    const items = ['VLV-0406', 'TB-1208', 'PAL-0482', 'CX-2201', 'MG-118', 'EQ-0334'];
+    const ev = lang === 'pt'
+      ? [['Portal P2', 'saída · conferido', 'ok'], ['Gateway G-04', 'zona Expedição', ''], ['Coletor C-11', 'endereço F13-01', ''], ['Portal P1', 'entrada · 64 itens', ''], ['Gateway G-02', 'zona Pátio', '']]
+      : [['Portal P2', 'exit · verified', 'ok'], ['Gateway G-04', 'Dispatch zone', ''], ['Handheld C-11', 'slot F13-01', ''], ['Portal P1', 'entry · 64 items', ''], ['Gateway G-02', 'Yard zone', '']];
+    let K = 18204, posted = 412, evi = 0, iti = 1;
+    const fmt = (n) => n.toLocaleString(lang === 'pt' ? 'pt-BR' : 'en-US');
+    const readsEl = $('[data-c-reads]', con);
+    const tstr = (ago) => new Date(Date.now() - (ago || 0)).toTimeString().slice(0, 8);
+    function entry(t, code, what, cls) {
+      const li = document.createElement('li'); li.innerHTML = '<time></time><b></b><span></span>';
+      li.children[0].textContent = t; li.children[1].textContent = code; li.children[2].textContent = what;
+      if (cls) li.children[2].classList.add(cls);
+      feed.prepend(li); while (feed.children.length > 9) feed.lastChild.remove();
+    }
+    function post(t, code) {
+      posted++; const s2 = document.createElement('li'); s2.innerHTML = '<span></span><span></span>';
+      s2.children[0].textContent = t + ' · ' + (lang === 'pt' ? 'baixa ' : 'posting ') + (4500018800 + posted) + ' · ' + code; s2.children[1].textContent = 'OK';
+      sap.prepend(s2); while (sap.children.length > 3) sap.lastChild.remove();
+    }
+    function ripple(x, y, color) {
+      const r = el('circle', { cx: x, cy: y, r: 5, fill: 'none', stroke: color || '#58b792', 'stroke-width': 1.1 }, gFx);
+      if (reduce) { r.remove(); return; }
+      r.animate([{ opacity: 0.85 }, { opacity: 0 }], { duration: 1600, easing: 'ease-out' }).onfinish = () => r.remove();
+      const t0 = performance.now();
+      const grow = (now) => { const k = Math.min(1, (now - t0) / 1600); r.setAttribute('r', (5 + k * 20).toFixed(1)); if (k < 1) requestAnimationFrame(grow); }; requestAnimationFrame(grow);
+    }
+    function addRead(ago) {
+      const [who, what, cls] = ev[evi]; evi = (evi + 1) % ev.length;
+      const code = items[iti]; iti = (iti + 1) % items.length;
+      const t = tstr(ago);
+      entry(t, code, who + ' · ' + what, cls);
+      K += 1 + (evi % 3); if (readsEl) readsEl.textContent = fmt(K);
+      if (!ago) { const p = pins[evi % pins.length]; ripple(p.x, p.y);
+        if (p.el) { p.el.style.scale = '1.3'; setTimeout(() => { p.el.style.scale = ''; }, 420); } }
+      if (cls === 'ok') post(t, code);
+    }
+    for (let i = 0; i < 6; i++) addRead((6 - i) * 7000 + (i % 2) * 2400);
+    /* a consulta: cursor, zoom e a cena do armazém */
+    const cur = $('[data-c-cursor]', con), f13 = $('[data-c-f13]', con), selLi = $('[data-c-sel]', con), res = $('[data-c-res]', con);
+    $$('.cin__it', con).forEach((li, i) => { li.style.transitionDelay = (i * 90) + 'ms'; });
+    const pt = svg.createSVGPoint();
+    const toPx = (x, y) => { const m = svg.getScreenCTM(); if (!m) return null; pt.x = x; pt.y = y; const s2 = pt.matrixTransform(m); const a = area.getBoundingClientRect(); return [s2.x - a.left, s2.y - a.top, a.width]; };
+    function placeChip(x, y) {
+      const p = toPx(x, y); if (!p) return; const [px, py, aw] = p; const w = chip.offsetWidth; const flip = px + w + 14 > aw;
+      if (trEl) { trEl.style.left = px.toFixed(1) + 'px'; trEl.style.top = py.toFixed(1) + 'px'; }
+      chip.style.transform = `translate3d(${(flip ? px - w - 14 : px + 12).toFixed(1)}px, ${(py - 10).toFixed(1)}px, 0)`;
+    }
+    function placeAlert() {
+      if (!alertEl) return; const p = toPx(WA[0], WA[1]); if (!p) return; const [px, py, aw] = p; const w = alertEl.offsetWidth;
+      const left = Math.max(8, Math.min(px - w / 2, aw - w - 8));
+      alertEl.style.transform = `translate3d(${left.toFixed(1)}px, ${(py + 12).toFixed(1)}px, 0)`;
+    }
+    function placeClu() {
+      if (cluEl) { const p = toPx(CLU[0], CLU[1]); if (p) { cluEl.style.left = p[0].toFixed(1) + 'px'; cluEl.style.top = p[1].toFixed(1) + 'px'; } }
+      pins.forEach((pn) => { if (!pn.el) return; const p = toPx(pn.x, pn.y); if (p) { pn.el.style.left = p[0].toFixed(1) + 'px'; pn.el.style.top = p[1].toFixed(1) + 'px'; } });
+    }
+    placeAlert(); placeClu(); window.addEventListener('resize', () => { placeAlert(); placeClu(); }); setTimeout(() => { placeAlert(); placeClu(); }, 400);
+    function setIn(v) {
+      con.classList.toggle('is-in', v);
+      $$('.cmap__scene', con).forEach((sc) => sc.classList.toggle('is-off', (sc.dataset.scene === 'in') !== v));
+      $$('.console__tabs span', con).forEach((t2) => t2.classList.toggle('is-on', (t2.dataset.tab === 'in') === v));
+      $$('.cmap__path', con).forEach((p2) => { p2.hidden = (p2.dataset.path === 'in') !== v; });
+      $$('[data-cr]', con).forEach((c2) => { c2.hidden = (c2.dataset.cr === 'in') !== v; });
+    }
+    const VB0 = [60, 30, 640, 360], VB1 = [288, 167.4, 180, 101.25];
+    let zph = null, zt = 0;
+    let curX = 0, curY = 0, curTX = 0, curTY = 0;
+    const curTo = (x, y) => { curTX = x; curTY = y; };
+    const click = () => { cur.classList.remove('is-click'); void cur.offsetWidth; cur.classList.add('is-click'); };
+    const AG = [
+      [9.5, () => { const p = toPx(CLU[0], CLU[1]); if (!p) return; curX = p[0] + 90; curY = p[1] + 110; curTo(p[0] + 3, p[1] + 5); cur.classList.add('is-show'); }],
+      [11.6, () => click()],
+      [11.9, () => { zph = 'in'; zt = 0; }],
+      [14.2, () => { if (!f13) return; const r = f13.getBoundingClientRect(), a = area.getBoundingClientRect(); curTo(r.left - a.left + r.width / 2 + 3, r.top - a.top + r.height / 2 + 4); }],
+      [15.4, () => { if (f13) f13.classList.add('is-hov'); if (res) res.classList.add('is-show'); }],
+      [17.6, () => { click(); if (f13) { f13.classList.remove('is-hov'); f13.classList.add('is-sel'); } if (res) res.classList.remove('is-show'); }],
+      [17.9, () => con.classList.add('is-panel')],
+      [18.7, () => con.classList.add('is-cat')],
+      [20.6, () => { if (selLi) selLi.classList.add('is-sel');
+        const t = tstr(); entry(t, 'VLV-0412', lang === 'pt' ? 'Coletor C-11 · conferido em F13-01' : 'Handheld C-11 · verified at F13-01', 'ok'); post(t, 'VLV-0412');
+        K += 2; if (readsEl) readsEl.textContent = fmt(K); }],
+      [25.4, () => cur.classList.remove('is-show')],
+      [26.0, () => con.classList.remove('is-panel')],
+      [26.8, () => { zph = 'out'; zt = 0; setIn(false); con.classList.remove('is-cat');
+        if (f13) f13.classList.remove('is-sel', 'is-hov'); if (selLi) selLi.classList.remove('is-sel'); if (res) res.classList.remove('is-show'); }],
+    ];
+    const CYC = 29.5;
+    let agIdx = 0, tc = 0;
+    // laço: trânsito, cerca, cadência das leituras e a consulta
+    let vis = false; new IntersectionObserver((e) => { vis = e[0].isIntersecting; }, { threshold: 0.15 }).observe(con);
+    let t = 0.12, wasIn = true, acc = 0, last = performance.now();
+    if (reduce) {
+      const [x, y] = posAt(0.3); placeChip(x, y); placeAlert(); placeClu();
+      setIn(true); con.classList.add('is-panel', 'is-cat');
+      if (f13) f13.classList.add('is-sel'); if (selLi) selLi.classList.add('is-sel');
+      if (res) res.classList.remove('is-show');
+    } else {
+      const frame = (now) => {
+        requestAnimationFrame(frame);
+        const raw = Math.max(0, (now - last) / 1000); last = now;
+        if (!vis || document.hidden || window.__paused) return;
+        const dt = Math.min(0.05, raw);        // movimento (física)
+        const dtR = Math.min(1.5, raw);        // relógio da consulta (tempo real; o teto alto só vale em quadros muito lentos)
+        const indoor = con.classList.contains('is-in');
+        // zoom do mapa geográfico
+        if (zph) { zt += dtR / 1.25; const k = Math.min(1, zt); const e2 = k * k * (3 - 2 * k); const kk = zph === 'in' ? e2 : 1 - e2;
+          svg.setAttribute('viewBox', VB0.map((a, i) => (a + (VB1[i] - a) * kk).toFixed(1)).join(' '));
+          if (k >= 1) { if (zph === 'in') setIn(true); zph = null; } }
+        // ativo em trânsito (no geográfico)
+        t = (t + dt / 46) % 1;
+        const [x, y] = posAt(t);
+        if (!indoor) { placeChip(x, y); placeAlert(); placeClu(); }
+        const isIn = inFence(x, y);
+        if (isIn !== wasIn) {
+          wasIn = isIn;
+          fence.style.strokeWidth = '2'; fence.style.stroke = isIn ? '#5fb6b0' : '#febc67';
+          setTimeout(() => { fence.style.strokeWidth = ''; fence.style.stroke = ''; }, 900);
+          ripple(x, y, isIn ? '#5fb6b0' : '#febc67');
+          entry(tstr(), 'PAL-0482', lang === 'pt' ? (isIn ? 'voltou à geocerca Pátio Norte' : 'saiu da geocerca · aviso ao supervisor') : (isIn ? 'back inside the North Yard geofence' : 'left the geofence · supervisor notified'), isIn ? 'ok' : 'warn');
+          if (alertEl && !indoor) alertEl.animate([{ transform: alertEl.style.transform + ' scale(1)' }, { transform: alertEl.style.transform + ' scale(1.06)' }, { transform: alertEl.style.transform + ' scale(1)' }], { duration: 500 });
+        }
+        acc += dtR; if (acc > 2.6) { acc = 0; addRead(); }
+        // cursor da consulta
+        if (cur.classList.contains('is-show') || curTX) { const kC = Math.min(1, dtR * 5.4); curX += (curTX - curX) * kC; curY += (curTY - curY) * kC;
+          cur.style.transform = `translate3d(${curX.toFixed(1)}px, ${curY.toFixed(1)}px, 0)`; }
+        // agenda do ciclo
+        tc += dtR;
+        while (agIdx < AG.length && tc >= AG[agIdx][0]) { AG[agIdx][1](); agIdx++; }
+        if (tc >= CYC || window.__restart) { if (window.__restart) { window.__restart = false; cur.classList.remove('is-show'); con.classList.remove('is-panel','is-cat'); zph = null; svg.setAttribute('viewBox', VB0.join(' ')); setIn(false); if (f13) f13.classList.remove('is-sel','is-hov'); if (selLi) selLi.classList.remove('is-sel'); if (res) res.classList.remove('is-show'); } tc = 0; agIdx = 0; }
+        con.dataset.dbg = tc.toFixed(1) + '|' + vis + '|' + zph + '|' + agIdx;
+      };
+      requestAnimationFrame(frame);
+    }
+  }
+
+
+const post = () => parent.postMessage({dagatDemoH: document.documentElement.scrollHeight}, '*');
+new ResizeObserver(post).observe(document.body); window.addEventListener('load', post);
+})();
+</script></body></html>
