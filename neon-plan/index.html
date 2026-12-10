@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Neon Plan · Um SaaS de planejamento financeiro | Larissa Antunes</title>
-  <meta name="description" content="Larissa Antunes apresenta decisões de produto e UX do Neon Plan, da leitura do saldo à projeção dos próximos meses.">
+  <title>Neon Plan · Case de Product Design em finanças pessoais | Larissa Antunes</title>
+  <meta name="description" content="Case de UX e Product Design do Neon Plan. Como o SaaS distingue saldo livre, parcelas futuras e reservas para orientar o planejamento financeiro.">
   <link rel="canonical" href="https://larissa.s3tor.com/neon-plan/">
   <link rel="alternate" hreflang="pt-BR" href="https://larissa.s3tor.com/neon-plan/">
   <link rel="alternate" hreflang="en" href="https://larissa.s3tor.com/en/neon-plan/">
-  <meta property="og:title" content="Neon Plan · Um SaaS de planejamento financeiro | Larissa Antunes">
-  <meta property="og:description" content="Larissa Antunes apresenta decisões de produto e UX do Neon Plan, da leitura do saldo à projeção dos próximos meses.">
+  <meta property="og:title" content="Neon Plan · Case de Product Design em finanças pessoais | Larissa Antunes">
+  <meta property="og:description" content="Case de UX e Product Design do Neon Plan. Como o SaaS distingue saldo livre, parcelas futuras e reservas para orientar o planejamento financeiro.">
   <meta property="og:image" content="https://larissa.s3tor.com/assets/img/neon-plan/hero.webp">
   <meta property="og:image:alt" content="Interface do Neon Plan com o panorama financeiro em destaque.">
   <meta property="og:type" content="article">
@@ -36,12 +36,12 @@
     <section class="hero">
       <div class="hero-intro">
         <div>
-          <p class="identity">Neon Plan / Finanças pessoais</p>
-          <h1>Do saldo de hoje aos <em>próximos meses.</em></h1>
+          <p class="identity">Neon Plan / SaaS de finanças pessoais</p>
+          <h1>Quanto do saldo está <em>livre para gastar?</em></h1>
         </div>
         <div>
-          <p class="hero-lead">Quanto da minha renda já está comprometido? Desenhei o Neon Plan para reunir contas, parcelas e reservas em uma projeção que ajuda a responder essa pergunta.</p>
-          <p class="role">Larissa Antunes · Fundadora e Product Designer</p>
+          <p class="hero-lead">O saldo bancário pode incluir dinheiro já reservado para faturas e vencimentos. O redesenho distingue o que está livre hoje, o que cobre as contas e quanto dá para gastar até o próximo salário.</p>
+          <p class="role">Product Design · Auditoria de UX, arquitetura da informação e design de interação</p>
         </div>
       </div>
       <figure class="case-image">
@@ -54,45 +54,45 @@
         <a href="#interface">As telas</a>
         <a href="#fluxo">Fluxo de decisão</a>
         <a href="#wireframe">Wireframe</a>
-        <a href="#evolucao">Validação</a>
+        <a href="#evolucao">Impacto e validação</a>
     </nav>
     <section class="chapter" id="desafio">
       <div class="chapter-heading">
         <div class="section-label">O desafio</div>
-        <h2>O saldo de hoje conta só parte da história.</h2>
-        <p>Quem recebe de várias fontes pode ter dinheiro em conta e, ao mesmo tempo, já ter comprometido parte dele em faturas e parcelas. O ponto de partida do projeto foi tornar essa diferença visível.</p>
+        <h2>Um filtro de mês parecia mudar o saldo de hoje.</h2>
+        <p>Para decidir quanto gastar até receber, a pessoa precisa distinguir o saldo disponível dos valores reservados para contas. Na versão auditada, o saldo atual, os gastos do mês e a previsão de patrimônio dividiam a mesma tela.</p>
       </div>
       <div class="study-notes">
-        <section><h3>O que encontrei na auditoria</h3><p>A mesma página reunia saldo atual, totais mensais e estimativas. Um filtro de mês parecia controlar todas as informações, embora cada bloco respondesse a um período diferente.</p></section>
-        <section><h3>A decisão de produto</h3><p>Organizei a leitura por pergunta. A projeção olha para os próximos meses. A visão do mês reúne entradas, gastos e compromissos do período escolhido.</p></section>
+        <section><h3>O problema de leitura</h3><p>A posição do filtro sugeria que trocar novembro por dezembro alterava todos os números do painel. O saldo de hoje e a projeção, porém, respondiam a períodos diferentes.</p></section>
+        <section><h3>Como o redesenho resolve a dúvida</h3><p>O Resumo reúne entradas e gastos do mês selecionado. No Início, o saldo atual tem um bloco próprio e o seletor de 3, 6 ou 12 meses fica junto ao gráfico que ele controla.</p></section>
       </div>
     </section>
     <section class="chapter" id="interface">
       <div class="chapter-heading">
         <div class="section-label">Experiência e interface</div>
-        <h2>Três decisões por trás das telas.</h2>
-        <p>A projeção mostra o cenário. As áreas de gestão dão acesso aos registros que explicam os valores apresentados.</p>
+        <h2>Três decisões que o planejamento precisa apoiar.</h2>
+        <p>As telas respondem a três perguntas em momentos diferentes. Quanto gastar até receber? Quando uma parcela deixa a fatura? Quanto guardar para antecipar uma meta?</p>
       </div>
       <section class="solution">
-          <h3>Dois horizontes na mesma tela</h3>
-          <p>A previsão de patrimônio muda entre três, seis e doze meses. Mais abaixo, a disponibilidade até o próximo pagamento e as contas que vencem primeiro trazem a decisão de volta para hoje.</p>
+          <h3>Quanto cabe no orçamento até o próximo salário?</h3>
+          <p>A projeção acompanha o patrimônio nos próximos meses. Para uma decisão de hoje, o bloco “Até o salário” combina a estimativa de gasto por dia com as contas que vencem antes do próximo pagamento.</p>
           <figure class="case-image">
         <picture class="frame"><source media="(max-width: 730px)" srcset="../assets/img/neon-plan/projecao-mobile.webp" width="1080" height="1815"><img src="../assets/img/neon-plan/projecao.webp" width="2160" height="1350" alt="Recortes da Home mostram a projeção de patrimônio, o valor até o próximo pagamento e as contas que estão por vencer." loading="lazy" decoding="async"></picture>
-        <figcaption><span>O horizonte longo ajuda a planejar. Os vencimentos situam a próxima decisão.</span> <a class="enlarge" href="../assets/img/neon-plan/projecao.webp" data-mobile-href="../assets/img/neon-plan/projecao-mobile.webp" aria-label="Ampliar imagem · Recortes da Home mostram a projeção de patrimônio, o valor até o próximo pagamento e as contas que estão por vencer.">Ampliar imagem ↗</a></figcaption>
+        <figcaption><span>No celular, as contas vencidas ficam perto do atalho “Pagar conta”, antes dos detalhes do saldo.</span> <a class="enlarge" href="../assets/img/neon-plan/projecao.webp" data-mobile-href="../assets/img/neon-plan/projecao-mobile.webp" aria-label="Ampliar imagem · Recortes da Home mostram a projeção de patrimônio, o valor até o próximo pagamento e as contas que estão por vencer.">Ampliar imagem ↗</a></figcaption>
       </figure>
         </section> <section class="solution">
-          <h3>Quando as parcelas deixam de pesar?</h3>
-          <p>Na aba Parcelamentos, o compromisso aparece mês a mês. O painel “Quando alivia” destaca as parcelas que estão terminando para mostrar quando aquele valor deixa de pesar no orçamento.</p>
+          <h3>Qual é a primeira fatura sem essa parcela?</h3>
+          <p>Em dezembro, um curso de quatro parcelas está na segunda cobrança. A última vence em fevereiro. O painel “Quando alivia” destaca março, a primeira fatura sem os R$ 46,60 do curso.</p>
           <figure class="case-image">
         <picture class="frame"><source media="(max-width: 730px)" srcset="../assets/img/neon-plan/gestao-mobile.webp" width="1080" height="1485"><img src="../assets/img/neon-plan/gestao.webp" width="2160" height="1499" alt="Tela de parcelamentos com o compromisso mensal e o painel Quando alivia." loading="lazy" decoding="async"></picture>
-        <figcaption><span>O fim de uma parcela vira uma informação de planejamento.</span> <a class="enlarge" href="../assets/img/neon-plan/gestao.webp" data-mobile-href="../assets/img/neon-plan/gestao-mobile.webp" aria-label="Ampliar imagem · Tela de parcelamentos com o compromisso mensal e o painel Quando alivia.">Ampliar imagem ↗</a></figcaption>
+        <figcaption><span>O gráfico reúne as cobranças previstas por mês. Ao lado, cada compra indica quando sua última parcela sai da fatura.</span> <a class="enlarge" href="../assets/img/neon-plan/gestao.webp" data-mobile-href="../assets/img/neon-plan/gestao-mobile.webp" aria-label="Ampliar imagem · Tela de parcelamentos com o compromisso mensal e o painel Quando alivia.">Ampliar imagem ↗</a></figcaption>
       </figure>
         </section> <section class="solution">
-          <h3>Acompanhar uma meta no celular</h3>
-          <p>O Cofrinho Viagem mostra o efeito de mudar o aporte. No exemplo, com R$ 400 por mês, a previsão é outubro de 2027. Com R$ 600 por mês, a meta se antecipa para junho de 2027.</p>
+          <h3>Quanto um aporte maior antecipa a meta?</h3>
+          <p>Para uma viagem de R$ 8 mil, com R$ 3.200 já guardados, o cenário de R$ 400 por mês chega à meta em outubro de 2027. Com R$ 600 por mês, a previsão passa para junho.</p>
           <figure class="case-image">
         <picture class="frame"><source media="(max-width: 730px)" srcset="../assets/img/neon-plan/cofrinho-retrato.webp" width="720" height="1196"><img src="../assets/img/neon-plan/mobile.webp" width="2048" height="1365" alt="Cofrinho Viagem no celular, com o progresso da meta e a simulação de dois aportes mensais." loading="lazy" decoding="async"></picture>
-        <figcaption><span>A pessoa pode comparar as datas previstas antes de escolher quanto guardar.</span> <a class="enlarge" href="../assets/img/neon-plan/mobile.webp" data-mobile-href="../assets/img/neon-plan/cofrinho-retrato.webp" aria-label="Ampliar imagem · Cofrinho Viagem no celular, com o progresso da meta e a simulação de dois aportes mensais.">Ampliar imagem ↗</a></figcaption>
+        <figcaption><span>Na simulação, R$ 200 a mais por mês antecipam a meta em quatro meses. A comparação acontece antes de alterar o aporte.</span> <a class="enlarge" href="../assets/img/neon-plan/mobile.webp" data-mobile-href="../assets/img/neon-plan/cofrinho-retrato.webp" aria-label="Ampliar imagem · Cofrinho Viagem no celular, com o progresso da meta e a simulação de dois aportes mensais.">Ampliar imagem ↗</a></figcaption>
       </figure>
         </section>
     </section>
@@ -116,7 +116,7 @@
       <div class="chapter-heading">
         <div class="section-label">Wireframe</div>
         <h2>A ordem de leitura do Início.</h2>
-        <p>Reconstruí a estrutura da tela a partir dos frames do Neon Plan no Figma. Os três marcadores acompanham a ordem de leitura em cada dispositivo.</p>
+        <p>No desktop, a projeção e o saldo de hoje aparecem lado a lado. No celular, os atalhos e as contas vencidas vêm logo depois do gráfico. Os marcadores mostram a ordem de leitura em cada formato.</p>
       </div>
       <div class="wire-study">
         <figure class="case-image">
@@ -154,12 +154,12 @@
     <section class="chapter" id="evolucao">
       <div class="chapter-heading">
         <div class="section-label">Evolução do produto</div>
-        <h2>O que está construído e o que falta validar.</h2>
-        <p>O case documenta decisões de produto, interfaces e implementação. A auditoria de UX de novembro de 2026 orientou as hipóteses abaixo. O impacto em uso e conversão ainda precisa ser medido.</p>
+        <h2>O que mudou na experiência.</h2>
+        <p>O redesenho dá a cada valor uma referência que pode ser conferida na própria interface. O saldo tem uma data, a fatura pertence a um cartão e cada parcela tem um mês para terminar.</p>
       </div>
       <dl class="prospects">
-          <div><dt>Produto e modelo de negócio</dt><dd>Como fundadora e designer, defini o escopo do produto e a jornada de assinatura para consumidores, com teste de 15 dias sem cartão. Contas, cartões e cofrinhos evoluíram em versões do aplicativo. Firebase e Firestore sustentam os dados, Netlify hospeda o produto e Mercado Pago integra a cobrança.</dd></div>
-          <div><dt>Próxima etapa de pesquisa</dt><dd>Observar se pessoas com renda fixa ou variável conseguem distinguir dinheiro disponível de estimativa e localizar o compromisso que mais afeta seu saldo futuro.</dd></div>
+          <div><dt>Comparação entre cartões</dt><dd>Na carteira, trocar do Nubank para o C6 altera a fatura e o limite disponível. Cada valor permanece no mesmo ponto da tela, o que permite comparar os cartões sem abrir duas faturas.</dd></div>
+          <div><dt>Próxima etapa de pesquisa</dt><dd>A auditoria de novembro de 2026 orienta o próximo teste de usabilidade. A proposta é observar se pessoas com renda fixa ou variável identificam o saldo livre e a primeira fatura sem a parcela de uma compra. O efeito sobre uso e conversão ainda precisa ser medido.</dd></div>
       </dl>
     </section>
   </main>

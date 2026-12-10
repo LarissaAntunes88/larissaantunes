@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Neon Plan · Designing a financial planning SaaS | Larissa Antunes</title>
-  <meta name="description" content="Larissa Antunes presents the product and UX decisions behind Neon Plan, from today’s balance to the financial forecast.">
+  <title>Neon Plan · A personal finance product design case study | Larissa Antunes</title>
+  <meta name="description" content="A UX and product design case study on Neon Plan, a personal finance SaaS that separates spendable balances, future installments and savings goals.">
   <link rel="canonical" href="https://larissa.s3tor.com/en/neon-plan/">
   <link rel="alternate" hreflang="pt-BR" href="https://larissa.s3tor.com/neon-plan/">
   <link rel="alternate" hreflang="en" href="https://larissa.s3tor.com/en/neon-plan/">
-  <meta property="og:title" content="Neon Plan · Designing a financial planning SaaS | Larissa Antunes">
-  <meta property="og:description" content="Larissa Antunes presents the product and UX decisions behind Neon Plan, from today’s balance to the financial forecast.">
+  <meta property="og:title" content="Neon Plan · A personal finance product design case study | Larissa Antunes">
+  <meta property="og:description" content="A UX and product design case study on Neon Plan, a personal finance SaaS that separates spendable balances, future installments and savings goals.">
   <meta property="og:image" content="https://larissa.s3tor.com/assets/img/neon-plan/hero.webp">
   <meta property="og:image:alt" content="Neon Plan interface showing the financial overview in Portuguese.">
   <meta property="og:type" content="article">
@@ -36,12 +36,12 @@
     <section class="hero">
       <div class="hero-intro">
         <div>
-          <p class="identity">Neon Plan / Personal finance</p>
-          <h1>From today’s balance to <em>the months ahead.</em></h1>
+          <p class="identity">Neon Plan / Personal finance SaaS</p>
+          <h1>How much of the balance <em>is available to spend?</em></h1>
         </div>
         <div>
-          <p class="hero-lead">How much of my income is already committed? I designed Neon Plan to bring accounts, installments and savings into one forecast that helps answer that question.</p>
-          <p class="role">Larissa Antunes · Founder and Product Designer</p>
+          <p class="hero-lead">A positive bank balance can include money already set aside for bills. The Neon Plan redesign shows what is available today, what is reserved and how much can be spent before the next payday.</p>
+          <p class="role">Product design · UX audit, information architecture and interaction design</p>
         </div>
       </div>
       <figure class="case-image">
@@ -54,45 +54,45 @@
         <a href="#interface">Product screens</a>
         <a href="#flow">Decision flow</a>
         <a href="#wireframe">Wireframe</a>
-        <a href="#iteration">Validation</a>
+        <a href="#iteration">Impact and validation</a>
     </nav>
     <section class="chapter" id="challenge">
       <div class="chapter-heading">
         <div class="section-label">The challenge</div>
-        <h2>Today’s balance tells only part of the story.</h2>
-        <p>Someone with several income sources can have money in the bank while already owing part of it in card bills and installments. Making that difference visible was the starting point for the product.</p>
+        <h2>One month filter seemed to change today’s balance.</h2>
+        <p>Deciding how much to spend before payday means accounting for bills that are already due. The original dashboard put today’s balance, monthly spending and a net worth forecast in the same view.</p>
       </div>
       <div class="study-notes">
-        <section><h3>What I found in the audit</h3><p>The same page showed current balances, monthly totals and forecasts. A single month filter seemed to apply to everything, even though each section referred to a different period.</p></section>
-        <section><h3>The product decision</h3><p>I organized the information around two questions. The forecast looks ahead. The monthly view brings together income, spending and commitments for the selected period.</p></section>
+        <section><h3>Where the ambiguity came from</h3><p>The position of the filter suggested that switching from November to December changed every figure on the page. Today’s balance and the forecast each referred to a different time period.</p></section>
+        <section><h3>How the redesign resolves it</h3><p>The monthly summary groups income and spending for the selected month. On the home screen, today’s balance has its own section and the 3-, 6- or 12-month selector sits beside the chart it controls.</p></section>
       </div>
     </section>
     <section class="chapter" id="interface">
       <div class="chapter-heading">
         <div class="section-label">Experience and interface</div>
-        <h2>Three decisions behind the screens.</h2>
-        <p>The forecast shows the overall picture. The management views let people trace those figures back to the underlying records.</p>
+        <h2>Three decisions a financial plan needs to support.</h2>
+        <p>How much can be spent before payday? Which statement is the first without an installment? How much sooner could a savings goal be reached? Each question has its own place in the interface.</p>
       </div>
       <section class="solution">
-          <h3>Two time horizons on one screen</h3>
-          <p>The net worth forecast switches between three, six and twelve months. Farther down, the amount available until payday and upcoming bills bring the focus back to the immediate decision.</p>
+          <h3>How much is available until payday?</h3>
+          <p>The net worth chart looks several months ahead. For a decision today, the “Até o salário” section pairs a daily spending estimate with the bills due before the next payday.</p>
           <figure class="case-image">
         <picture class="frame"><source media="(max-width: 730px)" srcset="../../assets/img/neon-plan/projecao-mobile.webp" width="1080" height="1815"><img src="../../assets/img/neon-plan/projecao.webp" width="2160" height="1350" alt="Home screen details showing the net worth forecast, money available until payday and upcoming bills." loading="lazy" decoding="async"></picture>
-        <figcaption><span>The long view supports planning. Upcoming bills frame the next decision.</span> <a class="enlarge" href="../../assets/img/neon-plan/projecao.webp" data-mobile-href="../../assets/img/neon-plan/projecao-mobile.webp" aria-label="Enlarge image · Home screen details showing the net worth forecast, money available until payday and upcoming bills.">Enlarge image ↗</a></figcaption>
+        <figcaption><span>On mobile, overdue bills appear just below the bill payment shortcut and before the detailed balance breakdown.</span> <a class="enlarge" href="../../assets/img/neon-plan/projecao.webp" data-mobile-href="../../assets/img/neon-plan/projecao-mobile.webp" aria-label="Enlarge image · Home screen details showing the net worth forecast, money available until payday and upcoming bills.">Enlarge image ↗</a></figcaption>
       </figure>
         </section> <section class="solution">
-          <h3>When do installments stop adding up?</h3>
-          <p>The Installments tab shows monthly commitments. Its “Quando alivia” panel highlights installments that are ending, so people can see when those amounts will drop out of their budget.</p>
+          <h3>Which statement will be the first without this charge?</h3>
+          <p>A course appears on the December statement as installment two of four. February is the final charge. The “Quando alivia” panel highlights March, the first statement without the R$46.60 installment.</p>
           <figure class="case-image">
         <picture class="frame"><source media="(max-width: 730px)" srcset="../../assets/img/neon-plan/gestao-mobile.webp" width="1080" height="1485"><img src="../../assets/img/neon-plan/gestao.webp" width="2160" height="1499" alt="Installments screen showing monthly commitments and the panel for installments that are about to end." loading="lazy" decoding="async"></picture>
-        <figcaption><span>The final installment becomes useful planning information.</span> <a class="enlarge" href="../../assets/img/neon-plan/gestao.webp" data-mobile-href="../../assets/img/neon-plan/gestao-mobile.webp" aria-label="Enlarge image · Installments screen showing monthly commitments and the panel for installments that are about to end.">Enlarge image ↗</a></figcaption>
+        <figcaption><span>The chart groups expected charges by month. Beside it, each purchase shows when its installments drop off the statement.</span> <a class="enlarge" href="../../assets/img/neon-plan/gestao.webp" data-mobile-href="../../assets/img/neon-plan/gestao-mobile.webp" aria-label="Enlarge image · Installments screen showing monthly commitments and the panel for installments that are about to end.">Enlarge image ↗</a></figcaption>
       </figure>
         </section> <section class="solution">
-          <h3>Follow a savings goal on mobile</h3>
-          <p>The travel savings screen shows what a change in monthly contributions would mean. In this example, R$400 a month puts the goal in October 2027. At R$600 a month, it moves up to June 2027.</p>
+          <h3>How much sooner could a savings goal be reached?</h3>
+          <p>For an R$8,000 travel goal with R$3,200 already saved, contributing R$400 a month puts the target date in October 2027. At R$600 a month, the projection moves to June.</p>
           <figure class="case-image">
         <picture class="frame"><source media="(max-width: 730px)" srcset="../../assets/img/neon-plan/cofrinho-retrato.webp" width="720" height="1196"><img src="../../assets/img/neon-plan/mobile.webp" width="2048" height="1365" alt="Travel savings screen on mobile, showing progress toward the goal and two simulated monthly contributions, in Portuguese." loading="lazy" decoding="async"></picture>
-        <figcaption><span>People can compare dates before deciding how much to set aside.</span> <a class="enlarge" href="../../assets/img/neon-plan/mobile.webp" data-mobile-href="../../assets/img/neon-plan/cofrinho-retrato.webp" aria-label="Enlarge image · Travel savings screen on mobile, showing progress toward the goal and two simulated monthly contributions, in Portuguese.">Enlarge image ↗</a></figcaption>
+        <figcaption><span>In this scenario, an extra R$200 a month brings the goal forward by four months. Both dates are visible before the contribution changes.</span> <a class="enlarge" href="../../assets/img/neon-plan/mobile.webp" data-mobile-href="../../assets/img/neon-plan/cofrinho-retrato.webp" aria-label="Enlarge image · Travel savings screen on mobile, showing progress toward the goal and two simulated monthly contributions, in Portuguese.">Enlarge image ↗</a></figcaption>
       </figure>
         </section>
     </section>
@@ -116,7 +116,7 @@
       <div class="chapter-heading">
         <div class="section-label">Wireframe</div>
         <h2>How to read the home screen.</h2>
-        <p>I reconstructed the screen from the original Neon Plan frames in Figma. Three markers follow the reading order on each device.</p>
+        <p>On desktop, the forecast and today’s balance sit side by side. On mobile, shortcuts and overdue bills follow the chart. The markers trace the reading order on each device.</p>
       </div>
       <div class="wire-study">
         <figure class="case-image">
@@ -154,12 +154,12 @@
     <section class="chapter" id="iteration">
       <div class="chapter-heading">
         <div class="section-label">Product iteration</div>
-        <h2>What is built and what still needs testing.</h2>
-        <p>This case documents product decisions, interface design and implementation. A UX audit in November 2026 informed the hypotheses below. Their effect on usage and conversion has yet to be measured.</p>
+        <h2>What changed in the experience.</h2>
+        <p>The redesign gives each figure a reference point that people can check on screen. The balance has a date, the statement belongs to a specific card and each installment has an end month.</p>
       </div>
       <dl class="prospects">
-          <div><dt>Product and business model</dt><dd>As founder and designer, I defined the scope and subscription journey for a consumer product, including a 15-day trial without a credit card. Account, card and savings features evolved across releases. The product uses Firebase and Firestore for data, Netlify for hosting and Mercado Pago for billing.</dd></div>
-          <div><dt>Next research step</dt><dd>Observe whether people with fixed and variable income can distinguish available money from projected money and identify the commitment with the largest effect on their future balance.</dd></div>
+          <div><dt>Comparing credit cards</dt><dd>Switching from Nubank to C6 in the wallet updates the statement amount and the available credit. Each stays in the same position, so people can compare the cards without opening two statements.</dd></div>
+          <div><dt>Next research step</dt><dd>A proposed follow-up to the November 2026 audit asks people with fixed and variable income to identify their spendable balance and the first statement without a given purchase. Usage and conversion changes have yet to be measured.</dd></div>
       </dl>
     </section>
   </main>
