@@ -39,20 +39,49 @@ nav a:first-child {font-size:.85rem; color:var(--muted)}
 h1 {font-size:clamp(5rem,10.1vw,9.7rem); letter-spacing:-.08em; line-height:1; margin:14px 0 0 -.042em}
 .intro {font-size:clamp(1.15rem,1.95vw,1.83rem); letter-spacing:-.03em; line-height:1.36; color:#dcddda; padding-bottom:.15em; max-width:40ch}
 
-/* A responsive composition of exported Figma frames */
-.scene {position:relative; isolation:isolate; overflow:hidden; aspect-ratio:2.08; border-radius:var(--radius);
-  background:radial-gradient(ellipse at 45% 5%,#ffe7d6 0%,#ffc6b0 30%,transparent 72%),linear-gradient(120deg,#ff9680,#ff584c 64%,#d54137)}
-.path {position:absolute; inset:0; width:100%; height:100%; opacity:.32}
+/* Photographs and the interface walkthrough use separate viewing sequences. */
+.travel-photos {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(10px,1.15vw,18px)}
+.photo {display:block; cursor:zoom-in; border-radius:clamp(14px,1.5vw,22px); background:#191b1f; position:relative}
+.photo img {aspect-ratio:4/5; border-radius:inherit}
+.photo::after {content:""; position:absolute; right:16px; bottom:16px; width:40px; height:40px; border:1px solid #ffffff44; border-radius:50%; opacity:0; background:
+  linear-gradient(white,white) center/14px 1.5px no-repeat,
+  linear-gradient(white,white) center/1.5px 14px no-repeat,#0b0c0daa}
+.photo:focus-visible::after {opacity:1}
+@media(hover:hover){.photo:hover::after {opacity:1}}
+@media(prefers-reduced-motion:no-preference){.photo::after {transition:opacity .18s ease}}
+.departure {margin-top:clamp(44px,5vw,80px)}
+.travel-steps {display:none}
+dialog.photos {width:min(94vw,1050px,calc((100vh - 130px) * .8)); width:min(94vw,1050px,calc((100dvh - 130px) * .8))}
+dialog.photos .preview {border-radius:16px; aspect-ratio:4/5}
+dialog.photos .viewer-bar {margin-inline:0; font-size:1rem}
+dialog.photos #viewer-title {flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+@media(max-width:740px) {
+  .travel-photos {display:flex; gap:12px; margin:-6px -5vw -6px 0; padding-block:6px; padding-right:5vw; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:thin; overscroll-behavior-x:contain}
+  .photo {flex:0 0 90%; scroll-snap-align:center}
+  .photo:first-child {scroll-snap-align:start}
+  .photo:last-child {scroll-snap-align:end}
+  .photo:focus-visible {outline-offset:-4px; outline-color:white}
+  .travel-series:has(.travel-steps) .travel-photos {scrollbar-width:none}
+  .travel-steps {display:flex; justify-content:center; align-items:center; height:44px; margin-top:4px}
+  .travel-steps button {width:44px; height:44px; display:grid; place-items:center; padding:0}
+  .travel-steps button::before {content:""; height:3px; border-radius:3px; width:36px; background:#535456}
+  .travel-steps button[aria-current=true]::before {background:var(--accent)}
+  .travel-steps button:focus-visible {outline-offset:-4px}
+  .packing+.chapter {margin-top:36px}
+  .departure {margin-top:30px}
+  body:has(.departure) footer {margin-top:34px}
+}
+@media(max-height:480px) {
+  dialog.photos {width:min(94vw,calc((100dvh - 104px) * .8))}
+  dialog.photos .viewer-bar {min-height:48px; font-size:.85rem}
+}
+
 .device {position:relative; background:linear-gradient(142deg,#626260,#c0bfb7 23%,#3c3a39 34%,#e4e4db 51%,#86847d 58%,#323230 92%,#b2ada6);
   border-radius:14.4% / 7%; padding:1%; box-shadow:0 0 0 .7px #24211fa8,inset 0 0 1.5px 1px #fff8}
 .device::before,.device::after {position:absolute; content:""; top:25%; left:-.56%; width:.65%; height:7%; border-radius:2px 0 0 2px; background:linear-gradient(#46433f,#969490 10%,#6d6a68 94%,#312e2d); z-index:-1}
 .device::after {top:29%; right:-.59%; left:auto; height:11%; border-radius:0 2px 2px 0}
 .glass {background:#080809; padding:2.24%; border-radius:13.65% / 6.6%; box-shadow:0 0 .5px 1px #161616}
 .glass img {border-radius:11.95% / 5.55%}
-.scene .device {position:absolute; width:21.7%; padding:.29%; top:19%; box-shadow:0 0 0 .8px #34272675, inset 0 0 1px 1px #fff9,1px 4px 8px #361e1933,6px 16px 25px #5e1d173b,14px 36px 48px #60180e42}
-.scene .atividades {left:16.6%; transform:rotate(-11deg)}
-.scene .lista {right:16.6%; transform:rotate(11deg)}
-.scene .inicio-dark {z-index:1; width:23.6%; top:6.7%; left:38.2%}
 .chapter {margin-top:clamp(84px,9vw,144px); border-top:1px solid var(--line); padding-top:clamp(40px,5.3vw,82px)}
 h2 {font-size:clamp(2.55rem,4.8vw,4.85rem); margin:22px 0 0 -.04em; max-width:15ch}
 .split {align-items:start; margin-bottom:clamp(30px,4vw,60px)}
@@ -115,11 +144,6 @@ html:has(dialog[open]) {overflow:hidden}
 }
 @media(max-width:1020px) {
   .variants {grid-template-columns:repeat(2,minmax(0,1fr))}
-  .scene {aspect-ratio:1.8}
-  .scene .device {width:25%; top:18%}
-  .scene .atividades {left:11.4%}
-  .scene .lista {right:11.4%}
-  .scene .inicio-dark {width:27%; left:36.5%; top:6.8%}
   .sample .device {width:min(80%,300px)}
   .gallery {gap:16px}
   .shot span {font-size:.88rem}
@@ -155,11 +179,6 @@ html:has(dialog[open]) {overflow:hidden}
   .variant>div {height:auto}
   .variant figcaption {margin-top:18px}
   .variant p {margin-top:6px}
-  .scene {aspect-ratio:1.19}
-  .scene .device {width:34%; padding:.44%; top:21%}
-  .scene .atividades {left:0}
-  .scene .lista {right:0}
-  .scene .inicio-dark {width:38.5%; left:30.75%; top:9%}
   .chapter {margin-top:60px; padding-top:34px}
   header span {display:none}
   header,footer {min-height:66px; font-size:.9rem}

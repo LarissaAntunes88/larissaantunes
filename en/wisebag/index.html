@@ -13,14 +13,17 @@
   <meta property="og:title" content="Wisebag · A design system for a travel app | Larissa Antunes">
   <meta property="og:description" content="Explore Wisebag’s mobile design system in Figma. Compare light and dark theme tokens, six packing item states and the trip preparation flow.">
   <meta property="og:url" content="https://larissa.s3tor.com/en/wisebag/">
-  <meta property="og:image" content="https://larissa.s3tor.com/assets/img/wisebag/cover.webp?v=wb3">
-  <meta property="og:image:alt" content="Activities, a trip to Barcelona and Paris and the Wisebag packing list.">
+  <meta property="og:image" content="https://larissa.s3tor.com/assets/img/wisebag/wisebag-viagem.jpg">
+  <meta property="og:image:alt" content="Wisebag screens for choosing activities in Barcelona and selecting a carry-on.">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="750">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../../assets/images/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;display=swap" rel="stylesheet">
-  <link href="../../assets/css/wisebag.css?v=wb3" rel="stylesheet">
-  <script defer src="../../assets/js/wisebag.js"></script>
+  <link href="../../assets/css/wisebag.css?v=wb4" rel="stylesheet">
+  <script defer src="../../assets/js/wisebag.js?v=wb4"></script>
 <link rel="stylesheet" href="/assets/css/type.css?v=wb3">
 </head>
 <body>
@@ -38,18 +41,18 @@
       <h1>Wisebag</h1></div>
       <p class="intro">I designed the system behind Wisebag, an app that suggests what to pack based on the route, weather and activities at each stop.</p>
     </div>
-    <div class="scene" role="img" aria-label="Activities, a trip to Barcelona and Paris and the Wisebag packing list.">
-      <svg viewBox="0 0 1280 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true" class="path">
-        <defs><path id="contour" d="M-320 105C-10 -88 216 -159 239 53S254 293 133 342S46 526 -72 576S-253 540 -324 775Z"/></defs>
-        <g stroke="white" stroke-width="1.15" fill="none">
-          <g id="terrain"><use href="#contour" transform="translate(-300 -280)"/><use href="#contour" transform="translate(-285 -266)"/><use href="#contour" transform="translate(-270 -252)"/><use href="#contour" transform="translate(-255 -238)"/><use href="#contour" transform="translate(-240 -224)"/><use href="#contour" transform="translate(-225 -210)"/><use href="#contour" transform="translate(-210 -196)"/><use href="#contour" transform="translate(-195 -182)"/><use href="#contour" transform="translate(-180 -168)"/><use href="#contour" transform="translate(-165 -154)"/><use href="#contour" transform="translate(-150 -140)"/><use href="#contour" transform="translate(-135 -126)"/><use href="#contour" transform="translate(-120 -112)"/><use href="#contour" transform="translate(-105 -98)"/><use href="#contour" transform="translate(-90 -84)"/><use href="#contour" transform="translate(-75 -70)"/><use href="#contour" transform="translate(-60 -56)"/><use href="#contour" transform="translate(-45 -42)"/><use href="#contour" transform="translate(-30 -28)"/><use href="#contour" transform="translate(-15 -14)"/><use href="#contour" transform="translate(0 0)"/><use href="#contour" transform="translate(15 14)"/><use href="#contour" transform="translate(30 28)"/><use href="#contour" transform="translate(45 42)"/><use href="#contour" transform="translate(60 56)"/><use href="#contour" transform="translate(75 70)"/><use href="#contour" transform="translate(90 84)"/><use href="#contour" transform="translate(105 98)"/><use href="#contour" transform="translate(120 112)"/><use href="#contour" transform="translate(135 126)"/><use href="#contour" transform="translate(150 140)"/><use href="#contour" transform="translate(165 154)"/><use href="#contour" transform="translate(180 168)"/><use href="#contour" transform="translate(195 182)"/><use href="#contour" transform="translate(210 196)"/><use href="#contour" transform="translate(225 210)"/><use href="#contour" transform="translate(240 224)"/><use href="#contour" transform="translate(255 238)"/><use href="#contour" transform="translate(270 252)"/></g>
-          <use href="#terrain" transform="translate(1270 590) rotate(191)"/>
-        </g>
-      </svg>
-      <div class="device atividades"><div class="glass"><img src="../../assets/img/wisebag/atividades.webp" alt="" class="" width="390" height="844"  decoding="async"></div></div>
-      <!-- Barcelona photograph by Logan Armstrong, https://unsplash.com/photos/hVhfqhDYciU -->
-      <div class="device inicio-dark"><div class="glass"><img src="../../assets/img/wisebag/inicio-dark.webp?v=wb3" alt="" class="" width="390" height="844"  decoding="async"></div></div>
-      <div class="device lista"><div class="glass"><img src="../../assets/img/wisebag/lista.webp" alt="" class="" width="390" height="844"  decoding="async"></div></div>
+    <div class="travel-series packing" role="group" aria-label="Packing for the trip">
+      <div class="travel-photos" id="packing-photos">
+        <a class="photo" href="../../assets/img/wisebag/viagem-barcelona-1440.webp" aria-label="Enlarge · Activities in Barcelona" data-caption="Activities in Barcelona">
+          <img alt="Barcelona is the first stop. Sightseeing and a visit to the beach or pool are selected." src="../../assets/img/wisebag/viagem-barcelona-640.webp" srcset="../../assets/img/wisebag/viagem-barcelona-640.webp 640w, ../../assets/img/wisebag/viagem-barcelona-1440.webp 1440w" sizes="(max-width:740px) 81vw, (max-width:1466px) 30vw, 432px" width="640" height="800" fetchpriority="high" decoding="async">
+        </a>
+        <a class="photo" href="../../assets/img/wisebag/viagem-cabine-1440.webp" aria-label="Enlarge · Choosing a bag" data-caption="Choosing a bag">
+          <img alt="One carry-on suitcase selected for the trip." src="../../assets/img/wisebag/viagem-cabine-640.webp" srcset="../../assets/img/wisebag/viagem-cabine-640.webp 640w, ../../assets/img/wisebag/viagem-cabine-1440.webp 1440w" sizes="(max-width:740px) 81vw, (max-width:1466px) 30vw, 432px" width="640" height="800" decoding="async">
+        </a>
+        <a class="photo" href="../../assets/img/wisebag/viagem-temas-1440.webp" aria-label="Enlarge · The checklist in both themes" data-caption="The checklist in both themes">
+          <img alt="Two phones on packed clothes show the same light and dark checklist with 24 of 32 items packed." src="../../assets/img/wisebag/viagem-temas-640.webp" srcset="../../assets/img/wisebag/viagem-temas-640.webp 640w, ../../assets/img/wisebag/viagem-temas-1440.webp 1440w" sizes="(max-width:740px) 81vw, (max-width:1466px) 30vw, 432px" width="640" height="800" decoding="async">
+        </a>
+      </div>
     </div>
 
     <section class="chapter colors" aria-labelledby="themes">
@@ -192,6 +195,20 @@
         <p class="engineering-note">We calculated volume separately. The same items took up about <strong>32.22 of the bag’s 72 liters</strong>. Even with room to spare, the bag could come close to the 23 kg limit.</p>
       </fieldset>
     </section>
+
+    <div class="travel-series departure" role="group" aria-label="From weighing the bag to boarding">
+      <div class="travel-photos" id="departure-photos">
+        <a class="photo" href="../../assets/img/wisebag/viagem-peso-1440.webp" aria-label="Enlarge · Checked bag weight" data-caption="Checked bag weight">
+          <img alt="The screen separates the 4 kg suitcase from its 9.34 kg contents and compares the total to the 23 kg limit." src="../../assets/img/wisebag/viagem-peso-640.webp" srcset="../../assets/img/wisebag/viagem-peso-640.webp 640w, ../../assets/img/wisebag/viagem-peso-1440.webp 1440w" sizes="(max-width:740px) 81vw, (max-width:1466px) 30vw, 432px" width="640" height="800" loading="lazy" decoding="async">
+        </a>
+        <a class="photo" href="../../assets/img/wisebag/viagem-lembrete-1440.webp" aria-label="Enlarge · Departure reminder" data-caption="Departure reminder">
+          <img alt="The phone is still plugged in when a lock screen reminder asks about the last item on the list, the charger." src="../../assets/img/wisebag/viagem-lembrete-640.webp" srcset="../../assets/img/wisebag/viagem-lembrete-640.webp 640w, ../../assets/img/wisebag/viagem-lembrete-1440.webp 1440w" sizes="(max-width:740px) 81vw, (max-width:1466px) 30vw, 432px" width="640" height="800" loading="lazy" decoding="async">
+        </a>
+        <a class="photo" href="../../assets/img/wisebag/viagem-embarque-1440.webp" aria-label="Enlarge · Boarding for Barcelona" data-caption="Boarding for Barcelona">
+          <img alt="By the airplane window, Wisebag shows Barcelona as the first stop and all 32 items packed." src="../../assets/img/wisebag/viagem-embarque-640.webp" srcset="../../assets/img/wisebag/viagem-embarque-640.webp 640w, ../../assets/img/wisebag/viagem-embarque-1440.webp 1440w" sizes="(max-width:740px) 81vw, (max-width:1466px) 30vw, 432px" width="640" height="800" loading="lazy" decoding="async">
+        </a>
+      </div>
+    </div>
   </main>
   <footer class="wrap">
     <a class="back" href="../#trabalhos"><svg class="arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-8-8 8 8-8 8"/></svg>All work</a>

@@ -441,3 +441,9 @@ body.lock .top-nav{opacity:0;pointer-events:none}.top-nav{transition:opacity .3s
 .c-brief dd{margin:0;font-size:.95rem;line-height:1.6;color:var(--ink-2)}
 @media (max-width:860px){.c-brief{grid-template-columns:1fr}}
 .c-brief{border-bottom:0;margin-bottom:0;padding-bottom:30px}
+
+/* Keep the two portrait covers independent on narrow project cards. */
+.w-link .w-media.wb-pair img{inset:0 auto 0 0;width:50%;height:100%;transform:none}
+.w-link .w-media.wb-pair img+img{left:50%}
+.s-item[href="wisebag/"]{transform:none}
+.s-item[href="wisebag/"] img{transform:none;filter:none}
