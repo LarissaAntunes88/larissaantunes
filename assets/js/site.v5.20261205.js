@@ -213,7 +213,20 @@
     var back = was > -1 ? $('.w-link[data-case="' + arts[was].id.slice(5) + '"]') : null;
     var f = back || lastFocus; if(f && f.focus) f.focus({preventScroll:true});
   }
-  function route(){ var h = location.hash; if(h.indexOf("#case-") === 0) show(h.slice(6)); else if(current > -1) close(true); }
+  function route(){
+    var h = location.hash;
+    var oldBmpRoute = {
+      "#case-bmp": "bmp/",
+      "#c-bmp-0": "bmp/#home",
+      "#c-bmp-1": "bmp/#home",
+      "#c-bmp-2": "bmp/#assistente",
+      "#c-bmp-3": "bmp/#biometria",
+      "#c-bmp-4": "bmp/#sistema"
+    }[h];
+    if(oldBmpRoute){ location.replace(oldBmpRoute); return; }
+    if(h.indexOf("#case-") === 0) show(h.slice(6));
+    else if(current > -1) close(true);
+  }
   window.addEventListener("hashchange", route);
   document.addEventListener("click", function(e){
     var t = e.target.closest("[data-close]"); if(t){ e.preventDefault(); close(); return; }
