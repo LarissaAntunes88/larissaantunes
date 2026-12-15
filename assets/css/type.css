@@ -1,0 +1,8 @@
+/* Shared display face for section labels. The editorial copy stays in Geist. */
+@font-face {
+  font-family:"Unbounded";
+  src:url("../fonts/unbounded-latin.woff2") format("woff2");
+  font-style:normal;
+  font-weight:200 900;
+  font-display:swap;
+}

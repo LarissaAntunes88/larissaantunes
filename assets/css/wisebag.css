@@ -6,7 +6,7 @@
   --muted:#babbbd;
   --accent:#ff8071;
   --line:#333436;
-  --mono:"IBM Plex Mono",monospace;
+  --label:"Unbounded",Geist,sans-serif;
   --radius:clamp(16px,2vw,28px);
 }
 * {box-sizing:border-box}
@@ -33,7 +33,9 @@ nav a:first-child {font-size:.85rem; color:var(--muted)}
 .back .arrow {transform:rotate(180deg)}
 .heading,.split {display:grid; grid-template-columns:1fr 1fr; align-items:end; gap:6%}
 .heading {padding:clamp(44px,5vw,78px) 0 clamp(36px,4.6vw,68px)}
-.eyebrow {font:500 clamp(.72rem,1vw,.86rem)/1.4 var(--mono); text-transform:uppercase; color:var(--accent); letter-spacing:.06em}
+.eyebrow {font:440 clamp(.78rem,1vw,.91rem)/1.55 var(--label); color:var(--accent); letter-spacing:.005em}
+.eyebrow span {display:inline-flex; align-items:center; gap:12px; margin-right:8px}
+.eyebrow span::after {content:""; height:1px; width:28px; background:currentColor; opacity:.72}
 h1 {font-size:clamp(5rem,10.1vw,9.7rem); letter-spacing:-.08em; line-height:1; margin:14px 0 0 -.042em}
 .intro {font-size:clamp(1.15rem,1.95vw,1.83rem); letter-spacing:-.03em; line-height:1.36; color:#dcddda; padding-bottom:.15em; max-width:40ch}
 
@@ -77,7 +79,7 @@ h2 {font-size:clamp(2.55rem,4.8vw,4.85rem); margin:22px 0 0 -.04em; max-width:15
 .token {justify-content:space-between; padding:12px 0; border-bottom:1px solid var(--line); font-size:1rem}
 .token i {border-radius:9px; width:38px; height:38px; flex-shrink:0; border:1px solid #fff2; background:var(--sun)}
 #dark:checked ~ .swatches i {background:var(--moon)}
-.token dd,.token code {font:400 .82rem/1.45 var(--mono); color:var(--muted)}
+.token dd,.token code {font:450 .85rem/1.45 Geist,sans-serif; font-variant-numeric:tabular-nums; color:var(--muted)}
 .token code {display:block; color:#a6a7aa; margin-top:2px}
 
 /* Figma component variants and product screens */
@@ -105,7 +107,7 @@ html:has(dialog[open]) {overflow:hidden}
 .viewer-bar {min-height:58px; margin:0 -8px}
 .viewer-bar button {display:flex; width:44px; height:44px; align-items:center; justify-content:center; border-radius:50%}
 .viewer-bar button:hover {background:#fff1}
-.count {font:400 .84rem var(--mono); color:var(--muted)}
+.count {font:420 .8rem var(--label); color:var(--muted)}
 @media(prefers-reduced-motion:no-preference) {
   .sample,.token i,.modes label {transition:background-color .24s ease,color .24s ease}
   .shot img {transition:transform .32s ease}
@@ -173,4 +175,50 @@ html:has(dialog[open]) {overflow:hidden}
   .shot svg {width:14px}
   .variant {padding-inline:12px}
   .token i {width:25px; height:25px; border-radius:6px}
+}
+
+/* A documented 30-day regression scenario. Each bar uses the same 23 kg scale. */
+.engineering {display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:6%; align-items:center}
+.engineering .copy {width:100%; max-width:none}
+.weight-demo {min-width:0; padding:clamp(26px,3.2vw,52px); border-radius:var(--radius); border:1px solid #313235; background:linear-gradient(140deg,#202224,#141517 75%); color:var(--text)}
+.bag-heading {display:flex; align-items:center; gap:14px}
+.bag-heading svg {color:var(--accent); flex:none}
+.bag-heading p {margin-top:6px; font-size:.91rem; color:var(--muted)}
+.weight-options {display:flex; align-items:stretch; border-radius:100px; padding:4px; background:#0b0c0d; margin:32px 0}
+.weight-options label {flex:1; min-height:44px; font-size:.97rem; display:grid; place-items:center; text-align:center; padding:4px 8px; color:#c4c4c5; border-radius:32px; cursor:pointer}
+#typical:checked ~ .weight-options [for=typical],#upper:checked ~ .weight-options [for=upper] {background:var(--text); color:var(--bg); font-weight:500}
+#typical:focus-visible ~ .weight-options [for=typical],#upper:focus-visible ~ .weight-options [for=upper] {outline:2px solid var(--accent); outline-offset:4px}
+#typical:checked ~ .weight-chart .upper,#upper:checked ~ .weight-chart .typical {display:none}
+.weight-chart {--tare:4; --items:9.34; --bag:#ffb9a6; --contents:#ff6857}
+#upper:checked ~ .weight-chart {--tare:6.8; --items:16.08}
+.weight-total {display:flex; align-items:baseline; gap:12px; color:var(--muted); font-size:clamp(.94rem,1.35vw,1.18rem)}
+.weight-total strong {font:460 clamp(1.76rem,3.2vw,3.2rem)/1.2 var(--label); letter-spacing:-.04em; white-space:nowrap}
+.weight-track {display:flex; height:13px; margin:20px 0 22px; background:#3c3e42; border-radius:8px; overflow:hidden}
+.weight-track i:first-child {background:var(--bag); width:calc(var(--tare) / 23 * 100%)}
+.weight-track i:last-child {background:var(--contents); border-left:2px solid #161719; width:calc(var(--items) / 23 * 100%)}
+.weight-chart dl div,.weight-chart dt {display:flex; align-items:center; gap:10px}
+.weight-chart dl div {justify-content:space-between; margin:10px 0}
+.weight-chart dt {color:#d7d7d4}
+.weight-chart dt::before {content:""; width:11px; height:11px; border-radius:3px; background:var(--bag)}
+.weight-chart dl div:last-child dt::before {background:var(--contents)}
+.weight-chart dd {font-variant-numeric:tabular-nums}
+.engineering-note {border-top:1px solid #3d3e42; margin-top:24px; padding-top:24px; color:#c0c2c4; font-size:1rem; line-height:1.55}
+@media(prefers-reduced-motion:no-preference) {
+  .weight-track i {transition:width .4s cubic-bezier(.17,.79,.33,1)}
+}
+@media(max-width:1000px) {
+  .engineering {grid-template-columns:1fr; gap:32px}
+  .weight-demo {padding:clamp(22px,5vw,48px)}
+  .weight-total strong {font-size:clamp(1.6rem,6.5vw,2.9rem)}
+}
+@media(max-width:520px) {
+  .weight-demo {padding:24px 18px; font-size:1rem}
+  .weight-options {margin:24px 0}
+  .weight-options label {font-size:.84rem; line-height:1.2; padding-inline:2px}
+  .bag-heading {gap:10px}
+  .bag-heading p {font-size:.81rem}
+  .bag-heading svg {width:28px}
+  .weight-total {gap:8px}
+  .weight-track {margin:16px 0}
+  .engineering-note {margin-top:20px; padding-top:18px; font-size:.94rem}
 }

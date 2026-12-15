@@ -13,14 +13,15 @@
   <meta property="og:title" content="Wisebag · Design system para um app de viagens | Larissa Antunes">
   <meta property="og:description" content="Design system no Figma para o app Wisebag. Compare tokens nos temas claro e escuro, veja seis estados do item da mala e explore as telas de preparação da viagem.">
   <meta property="og:url" content="https://larissa.s3tor.com/wisebag/">
-  <meta property="og:image" content="https://larissa.s3tor.com/assets/img/wisebag/cover.webp">
+  <meta property="og:image" content="https://larissa.s3tor.com/assets/img/wisebag/cover.webp?v=wb3">
   <meta property="og:image:alt" content="Atividades, viagem a Barcelona e Paris e lista da mala no Wisebag.">
   <link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;family=IBM+Plex+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet">
-  <link href="../assets/css/wisebag.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;display=swap" rel="stylesheet">
+  <link href="../assets/css/wisebag.css?v=wb3" rel="stylesheet">
   <script defer src="../assets/js/wisebag.js"></script>
+<link rel="stylesheet" href="/assets/css/type.css?v=wb3">
 </head>
 <body>
   <a class="skip" href="#main">Pular para o conteúdo</a>
@@ -33,7 +34,7 @@
   </header>
   <main id="main" class="wrap">
     <div class="heading">
-      <div><p class="eyebrow">Design system &nbsp; / &nbsp; Mobile &nbsp; / &nbsp; 2026</p>
+      <div><p class="eyebrow">Design system &nbsp;·&nbsp; Mobile &nbsp;·&nbsp; 2026</p>
       <h1>Wisebag</h1></div>
       <p class="intro">Criei o design system do Wisebag, um app que sugere o que levar na mala de acordo com o roteiro, o clima e as atividades de cada parada.</p>
     </div>
@@ -46,13 +47,14 @@
         </g>
       </svg>
       <div class="device atividades"><div class="glass"><img src="../assets/img/wisebag/atividades.webp" alt="" class="" width="390" height="844"  decoding="async"></div></div>
-      <div class="device inicio-dark"><div class="glass"><img src="../assets/img/wisebag/inicio-dark.webp" alt="" class="" width="390" height="844"  decoding="async"></div></div>
+      <!-- Barcelona photograph by Logan Armstrong, https://unsplash.com/photos/hVhfqhDYciU -->
+      <div class="device inicio-dark"><div class="glass"><img src="../assets/img/wisebag/inicio-dark.webp?v=wb3" alt="" class="" width="390" height="844"  decoding="async"></div></div>
       <div class="device lista"><div class="glass"><img src="../assets/img/wisebag/lista.webp" alt="" class="" width="390" height="844"  decoding="async"></div></div>
     </div>
 
     <section class="chapter colors" aria-labelledby="themes">
       <div class="copy">
-        <p class="eyebrow">01 &nbsp; / &nbsp; Variáveis no Figma</p>
+        <p class="eyebrow"><span>01</span> Variáveis no Figma</p>
         <h2 id="themes">A mesma lista em dois temas.</h2>
         <p>Na tela da mala, o botão para voltar ao início e o link para editar a preparação usam tons diferentes de coral. Separei essas funções em tokens para ajustar cada uma ao fundo de cada tema.</p>
         <p>Organizei 160 variáveis semânticas no Figma. Aqui, dá para alternar entre os temas e comparar cinco delas na mesma interface.</p>
@@ -94,7 +96,7 @@
     <section class="chapter" aria-labelledby="items">
       <div class="split">
         <div>
-          <p class="eyebrow">02 &nbsp; / &nbsp; Anatomia do componente</p>
+          <p class="eyebrow"><span>02</span> Anatomia do componente</p>
           <h2 id="items">Uma linha, seis estados.</h2>
         </div>
         <p>Tirar uma camisa da lista é diferente de colocar a camisa na mala. No componente <strong>Packing Item Row</strong>, reservei a caixa de seleção para a conferência. Quando alguém remove um item, a própria linha oferece a opção de restaurá-lo.</p>
@@ -134,7 +136,7 @@
     <section class="chapter" aria-labelledby="journey">
       <div class="split">
         <div>
-          <p class="eyebrow">03 &nbsp; / &nbsp; Aplicação no produto</p>
+          <p class="eyebrow"><span>03</span> Aplicação no produto</p>
           <h2 id="journey">Do roteiro à mala pronta.</h2>
         </div>
         <p>Em uma viagem com duas paradas, o clima e as atividades podem mudar de uma cidade para outra. Separei as escolhas por destino e reuni tudo em uma revisão antes de gerar a lista. Ao final da conferência, a tela inicial passa a destacar os lembretes da saída.</p>
@@ -152,11 +154,43 @@
         <img src="../assets/img/wisebag/revisao.webp" alt="Resumo das escolhas por parada antes de gerar a lista." class="" width="390" height="844" loading="lazy" decoding="async">
         <span>Revisão da viagem<svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M9 20H4v-5m11 5h5v-5"/></svg></span>
       </a>
-<a class="shot" href="../assets/img/wisebag/pronta.webp" aria-label="Ampliar · Mala conferida" data-caption="Mala conferida">
-        <img src="../assets/img/wisebag/pronta.webp" alt="Resumo da viagem com todos os itens conferidos e lembretes para a saída." class="" width="390" height="844" loading="lazy" decoding="async">
+<a class="shot" href="../assets/img/wisebag/pronta.webp?v=wb3" aria-label="Ampliar · Mala conferida" data-caption="Mala conferida">
+        <img src="../assets/img/wisebag/pronta.webp?v=wb3" alt="Resumo da viagem com todos os itens conferidos e lembretes para a saída." class="" width="390" height="844" loading="lazy" decoding="async">
         <span>Mala conferida<svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M9 20H4v-5m11 5h5v-5"/></svg></span>
       </a>
       </div>
+    </section>
+
+    <section class="chapter engineering" id="engineering" aria-labelledby="engineering-title">
+      <div class="copy">
+        <p class="eyebrow"><span>04</span> Design e engenharia</p>
+        <h2 id="engineering-title">A mala vazia também pesa.</h2>
+        <p>Com um limite de 23 kg, uma mala que pesa 4 kg vazia deixa 19 kg para os itens. Desenhei o fluxo para pedir só o tipo e a quantidade de bagagens. Com a engenharia, definimos como estimar o peso de cada mala e somar o de todos os itens que vão nela.</p>
+        <p>Ao simular uma viagem de 30 dias com cinco paradas, a primeira versão sugeriu 19 camisetas. Ajustamos a regra para considerar o clima, os compromissos e os limites da bagagem. No mesmo teste, a sugestão passou a ser de <strong>quatro camisetas casuais e duas camisas de trabalho</strong>. Se há risco de excesso de peso, o sistema reduz primeiro os itens opcionais.</p>
+        <p>Na lista, usei quatro segmentos para mostrar o espaço ocupado. Quando faltam dados, o indicador fica neutro para que ninguém confunda uma estimativa incompleta com uma mala vazia.</p>
+      </div>
+      <fieldset class="weight-demo">
+        <legend class="sr">Comparar estimativas de peso da mala despachada</legend>
+        <div class="bag-heading">
+          <svg viewBox="0 0 32 32" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="8" width="20" height="19" rx="4"/><path d="M12 8V3.5h8V8M10 27v2m12-2v2M12 13v9m8-9v9"/></svg>
+          <div><h3>Mala despachada</h3><p>Cenário de teste · 30 dias · 5 paradas</p></div>
+        </div>
+        <input class="sr" id="typical" type="radio" name="weight" checked>
+        <input class="sr" id="upper" type="radio" name="weight">
+        <div class="weight-options">
+          <label for="typical">Peso típico</label>
+          <label for="upper">Estimativa máxima</label>
+        </div>
+        <div class="weight-chart" aria-live="polite" aria-atomic="true">
+          <p class="weight-total"><strong><span class="typical">13,34 kg</span><span class="upper">22,88 kg</span></strong> de 23 kg</p>
+          <div class="weight-track" aria-hidden="true"><i></i><i></i></div>
+          <dl>
+            <div><dt>Mala vazia</dt><dd><span class="typical">4,00 kg</span><span class="upper">6,80 kg</span></dd></div>
+            <div><dt>Itens da lista</dt><dd><span class="typical">9,34 kg</span><span class="upper">16,08 kg</span></dd></div>
+          </dl>
+        </div>
+        <p class="engineering-note">Para a mesma lista, calculamos o volume à parte. Os itens ocupavam cerca de <strong>32,22 dos 72 litros</strong> da mala. Mesmo com espaço livre, o peso podia chegar perto dos 23 kg.</p>
+      </fieldset>
     </section>
   </main>
   <footer class="wrap">

@@ -13,14 +13,15 @@
   <meta property="og:title" content="Wisebag · A design system for a travel app | Larissa Antunes">
   <meta property="og:description" content="Explore Wisebag’s mobile design system in Figma. Compare light and dark theme tokens, six packing item states and the trip preparation flow.">
   <meta property="og:url" content="https://larissa.s3tor.com/en/wisebag/">
-  <meta property="og:image" content="https://larissa.s3tor.com/assets/img/wisebag/cover.webp">
+  <meta property="og:image" content="https://larissa.s3tor.com/assets/img/wisebag/cover.webp?v=wb3">
   <meta property="og:image:alt" content="Activities, a trip to Barcelona and Paris and the Wisebag packing list.">
   <link rel="icon" href="../../assets/images/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;family=IBM+Plex+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet">
-  <link href="../../assets/css/wisebag.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;display=swap" rel="stylesheet">
+  <link href="../../assets/css/wisebag.css?v=wb3" rel="stylesheet">
   <script defer src="../../assets/js/wisebag.js"></script>
+<link rel="stylesheet" href="/assets/css/type.css?v=wb3">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -33,7 +34,7 @@
   </header>
   <main id="main" class="wrap">
     <div class="heading">
-      <div><p class="eyebrow">Design system &nbsp; / &nbsp; Mobile &nbsp; / &nbsp; 2026</p>
+      <div><p class="eyebrow">Design system &nbsp;·&nbsp; Mobile &nbsp;·&nbsp; 2026</p>
       <h1>Wisebag</h1></div>
       <p class="intro">I designed the system behind Wisebag, an app that suggests what to pack based on the route, weather and activities at each stop.</p>
     </div>
@@ -46,13 +47,14 @@
         </g>
       </svg>
       <div class="device atividades"><div class="glass"><img src="../../assets/img/wisebag/atividades.webp" alt="" class="" width="390" height="844"  decoding="async"></div></div>
-      <div class="device inicio-dark"><div class="glass"><img src="../../assets/img/wisebag/inicio-dark.webp" alt="" class="" width="390" height="844"  decoding="async"></div></div>
+      <!-- Barcelona photograph by Logan Armstrong, https://unsplash.com/photos/hVhfqhDYciU -->
+      <div class="device inicio-dark"><div class="glass"><img src="../../assets/img/wisebag/inicio-dark.webp?v=wb3" alt="" class="" width="390" height="844"  decoding="async"></div></div>
       <div class="device lista"><div class="glass"><img src="../../assets/img/wisebag/lista.webp" alt="" class="" width="390" height="844"  decoding="async"></div></div>
     </div>
 
     <section class="chapter colors" aria-labelledby="themes">
       <div class="copy">
-        <p class="eyebrow">01 &nbsp; / &nbsp; Figma variables</p>
+        <p class="eyebrow"><span>01</span> Figma variables</p>
         <h2 id="themes">One list, two themes.</h2>
         <p>On the packing screen, the home button and the edit link use different shades of coral. I gave each its own token so I could adjust both to the background in each theme.</p>
         <p>I organized 160 semantic variables in Figma. Switch themes to see how five of them work on the same screen.</p>
@@ -94,7 +96,7 @@
     <section class="chapter" aria-labelledby="items">
       <div class="split">
         <div>
-          <p class="eyebrow">02 &nbsp; / &nbsp; Component anatomy</p>
+          <p class="eyebrow"><span>02</span> Component anatomy</p>
           <h2 id="items">One row, six states.</h2>
         </div>
         <p>Removing a shirt from a list and packing it are two different actions. In the <strong>Packing Item Row</strong> component, I reserved the checkbox for packing. When someone removes an item, the row itself offers a way to restore it.</p>
@@ -134,7 +136,7 @@
     <section class="chapter" aria-labelledby="journey">
       <div class="split">
         <div>
-          <p class="eyebrow">03 &nbsp; / &nbsp; In the app</p>
+          <p class="eyebrow"><span>03</span> In the app</p>
           <h2 id="journey">From itinerary to packed bags.</h2>
         </div>
         <p>Weather and activities can change from one city to the next. I grouped choices by destination, then brought them together for review before generating the list. Once everything is packed, the home screen highlights departure reminders.</p>
@@ -152,11 +154,43 @@
         <img src="../../assets/img/wisebag/revisao.webp" alt="Review each stop before generating the list." class="" width="390" height="844" loading="lazy" decoding="async">
         <span>Trip review<svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M9 20H4v-5m11 5h5v-5"/></svg></span>
       </a>
-<a class="shot" href="../../assets/img/wisebag/pronta.webp" aria-label="Enlarge · Ready to go" data-caption="Ready to go">
-        <img src="../../assets/img/wisebag/pronta.webp" alt="Travel summary with all items checked and reminders for departure." class="" width="390" height="844" loading="lazy" decoding="async">
+<a class="shot" href="../../assets/img/wisebag/pronta.webp?v=wb3" aria-label="Enlarge · Ready to go" data-caption="Ready to go">
+        <img src="../../assets/img/wisebag/pronta.webp?v=wb3" alt="Travel summary with all items checked and reminders for departure." class="" width="390" height="844" loading="lazy" decoding="async">
         <span>Ready to go<svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M9 20H4v-5m11 5h5v-5"/></svg></span>
       </a>
       </div>
+    </section>
+
+    <section class="chapter engineering" id="engineering" aria-labelledby="engineering-title">
+      <div class="copy">
+        <p class="eyebrow"><span>04</span> Design and engineering</p>
+        <h2 id="engineering-title">An empty bag weighs something, too.</h2>
+        <p>A 4 kg suitcase with a 23 kg limit leaves 19 kg for its contents. I designed the flow to ask only for the type and number of bags. Together with engineering, I worked out how to estimate the weight of each empty bag and add the weight of the items assigned to it.</p>
+        <p>The first version suggested 19 T-shirts for a simulated 30-day trip with five stops. We adjusted the rule to account for weather, activities and baggage limits. The same test then produced <strong>four casual T-shirts and two work shirts</strong>. When a bag risks going over the limit, the system trims optional items first.</p>
+        <p>In the list, I used four segments to show how much space is taken up. The indicator stays neutral when data is missing so an incomplete estimate never looks like an empty bag.</p>
+      </div>
+      <fieldset class="weight-demo">
+        <legend class="sr">Compare checked bag weight estimates</legend>
+        <div class="bag-heading">
+          <svg viewBox="0 0 32 32" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="8" width="20" height="19" rx="4"/><path d="M12 8V3.5h8V8M10 27v2m12-2v2M12 13v9m8-9v9"/></svg>
+          <div><h3>Checked bag</h3><p>Test scenario · 30 days · 5 stops</p></div>
+        </div>
+        <input class="sr" id="typical" type="radio" name="weight" checked>
+        <input class="sr" id="upper" type="radio" name="weight">
+        <div class="weight-options">
+          <label for="typical">Typical weight</label>
+          <label for="upper">Upper estimate</label>
+        </div>
+        <div class="weight-chart" aria-live="polite" aria-atomic="true">
+          <p class="weight-total"><strong><span class="typical">13.34 kg</span><span class="upper">22.88 kg</span></strong> of 23 kg</p>
+          <div class="weight-track" aria-hidden="true"><i></i><i></i></div>
+          <dl>
+            <div><dt>Empty bag</dt><dd><span class="typical">4.00 kg</span><span class="upper">6.80 kg</span></dd></div>
+            <div><dt>Packed items</dt><dd><span class="typical">9.34 kg</span><span class="upper">16.08 kg</span></dd></div>
+          </dl>
+        </div>
+        <p class="engineering-note">We calculated volume separately. The same items took up about <strong>32.22 of the bag’s 72 liters</strong>. Even with room to spare, the bag could come close to the 23 kg limit.</p>
+      </fieldset>
     </section>
   </main>
   <footer class="wrap">

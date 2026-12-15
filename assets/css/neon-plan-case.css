@@ -37,13 +37,13 @@ header a, .case-nav a, .page-footer a { text-decoration: none; }
   align-items: end; margin-bottom: clamp(20px, 3vw, 40px);
 }
 .identity, .section-label, .role {
-  font: 500 12px/1.45 'IBM Plex Mono', ui-monospace, monospace;
-  letter-spacing: .085em; text-transform: uppercase; color: var(--accent);
+  font: 440 clamp(12px,1vw,14px)/1.55 'Unbounded',Geist,sans-serif;
+  letter-spacing: .005em; color: var(--accent);
 }
 h1 { font-size: clamp(46px, 5.7vw, 92px); line-height: 1.02; letter-spacing: -.07em; margin-top: 16px; max-width: 13.5em; }
 h1 em { color: var(--accent); font-style: normal; }
 .hero-lead { font-size: clamp(16px, 1.45vw, 20px); line-height: 1.48; max-width: 39em; }
-.role { color: var(--muted); margin-top: 14px; font-size: 11px; }
+.role { color: var(--muted); margin-top: 14px; font-size: 12px; font-weight: 370; }
 .case-image { margin-top: clamp(20px, 2.8vw, 40px); }
 .hero .case-image { margin-top: 0; }
 .frame { display: block; overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: #1a1c19; }

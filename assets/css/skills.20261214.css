@@ -42,7 +42,7 @@
 .skill-list { margin:0; padding:0; list-style:none; gap:8px }
 .skill-list li { font-size:.9rem; padding:8px 14px; border-color:#303135; background:#18191b; color:#e1e1df }
 .skill-tools li { background:transparent; border-color:#46484a }
-.skill-area h4 { font:500 .74rem/1.5 'IBM Plex Mono',monospace; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-2); margin:20px 0 12px }
+.skill-area h4 { font:440 .8rem/1.55 'Unbounded',Geist,sans-serif; letter-spacing:.005em; color:var(--ink-2); margin:20px 0 12px }
 .skills-context { padding:6px 0 24px; display:flex; flex-wrap:wrap; gap:10px 32px; align-items:baseline }
 .skills-context dl { margin:0; display:flex; gap:6px 24px; flex-wrap:wrap }
 .skills-context dl div { display:flex; align-items:baseline; gap:8px }

@@ -233,7 +233,7 @@ body.lock{overflow:hidden}
 
 /* ===== Manifesto (mantido do site original) ===== */
 .v3 .manifesto{margin:clamp(64px,8vw,110px) 20px 0}
-.eyebrow{font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;display:flex;align-items:center;gap:10px}
+.eyebrow{font-family:'Unbounded',sans-serif;font-size:.82rem;font-weight:440;letter-spacing:.005em;display:flex;align-items:center;gap:10px}
 .eyebrow.on-light{color:#5b4cf2}
 .eyebrow.on-light::before{content:"";width:16px;height:1px;background:#5b4cf2}
 .word{display:inline-block;will-change:transform,opacity}
@@ -241,7 +241,7 @@ body.lock{overflow:hidden}
   .manifesto-text{padding:110px 24px 64px;position:relative;z-index:2;}
   .manifesto-inner{max-width:920px;margin-inline:auto;text-align:center;}
   .manifesto-inner .eyebrow{justify-content:center;width:fit-content;margin-inline:auto;}
-  .manifesto blockquote{font-family:'IBM Plex Mono',monospace;font-size:clamp(1.3rem,2.6vw,2.05rem);font-weight:700;letter-spacing:-.01em;line-height:1.55;margin:28px 0 40px;}
+  .manifesto blockquote{font-family:'Unbounded',sans-serif;font-size:clamp(1.17rem,2.3vw,1.92rem);font-weight:470;letter-spacing:-.025em;line-height:1.45;margin:28px 0 40px;}
   .manifesto blockquote .qmark{color:#5b4cf2;font-weight:800;}
   .manifesto blockquote em{color:#5b4cf2;font-style:normal;}
   .manifesto p.sub{max-width:600px;margin:0 auto;color:var(--light-muted);font-size:1.04rem;line-height:1.8;}
