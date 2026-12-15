@@ -155,3 +155,11 @@ figcaption a { flex: 0 0 auto; font-size: 13px; color: var(--paper); }
 }
 /* Keep the caption selectable above the enlarged image's hit area. */
 .case-image figcaption > span { position: relative; z-index: 1; }
+
+@media (max-width: 760px) {
+  .hero-lead { font-size: .94rem; line-height: 1.5; }
+  .chapter-heading p, .study-notes p, .prospects dd, .solution p, .marker-notes p {
+    font-size: .875rem;
+    line-height: 1.55;
+  }
+}

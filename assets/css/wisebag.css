@@ -256,3 +256,11 @@ html:has(dialog[open]) {overflow:hidden}
   .weight-track {margin:16px 0}
   .engineering-note {margin-top:20px; padding-top:18px; font-size:.94rem}
 }
+
+@media(max-width:760px) {
+  .heading .intro {font-size:1rem; line-height:1.48; letter-spacing:-.015em}
+  .split>p,.copy>p:not(.eyebrow),.handoff p,.variant p,.engineering-note {
+    font-size:.875rem;
+    line-height:1.55;
+  }
+}

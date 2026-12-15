@@ -85,6 +85,13 @@
     var x = 0, vel = 0, prevY = window.scrollY, half = 0, hover = false, items = $$(".s-item", track);
     function measure(){ half = items[items.length / 2].offsetLeft - items[0].offsetLeft; }
     measure(); window.addEventListener("resize", measure);
+    if(!fine){
+      // On a touch screen, reveal each image as it passes the centre of the viewport.
+      var focusItem = new IntersectionObserver(function(entries){
+        entries.forEach(function(entry){ entry.target.classList.toggle("in-view", entry.isIntersecting); });
+      }, {rootMargin:"0px -43% 0px -43%"});
+      items.forEach(function(item){ focusItem.observe(item); });
+    }
     track.addEventListener("mouseenter", function(){ hover = true; });
     track.addEventListener("mouseleave", function(){ hover = false; });
     (function loop(){
@@ -278,47 +285,58 @@
     var txt = el.textContent, min = +el.dataset.min, max = +el.dataset.max, rad = +el.dataset.prox;
     el.setAttribute("aria-label", txt); el.textContent = "";
     var chars = txt.split("").map(function(c){
-      var s = document.createElement("span"); s.className = "ch"; s.setAttribute("aria-hidden", "true");
+      var s = document.createElement("span"); s.className = c === " " ? "ch name-gap" : "ch"; s.setAttribute("aria-hidden", "true");
       s.textContent = c === " " ? "\u00a0" : c; el.appendChild(s); return s;
     });
-    // Use the real, wrapping name on narrow screens. Keep the desktop weight effect.
-    var compact = el.closest('.intro-name') && window.matchMedia('(max-width:760px)');
-    if(compact){
-      function layoutName(){
-        if(compact.matches){
-          el.textContent = txt;
-          el.removeAttribute('aria-label');
-        } else {
-          el.replaceChildren(...chars);
-          el.setAttribute('aria-label', txt);
-        }
-      }
-      if(compact.matches) layoutName();
-      compact.addEventListener('change', layoutName);
-    }
+    var compact = window.matchMedia("(max-width:760px)");
+    var isName = !!el.closest(".intro-name");
     if(reduce){ chars.forEach(function(s){ s.style.setProperty("--w", Math.round((min + max) / 2)); }); return; }
     var zone = el.closest(".foot") || el.closest(".hero") || el;
     var mx = 0, my = 0, on = false, px = null, py = 0, visible = true, t0 = performance.now() - idx * 2600;
     if(fine){
-      zone.addEventListener("pointermove", function(e){ mx = e.clientX; my = e.clientY; on = true; });
+      zone.addEventListener("pointermove", function(e){ if(e.pointerType !== "touch"){ mx = e.clientX; my = e.clientY; on = true; } });
       zone.addEventListener("pointerleave", function(){ on = false; });
     }
+    // The portrait is a larger touch target for the lettering. Keep native scrolling and pinch zoom.
+    var lastTouch = -Infinity, touching = false;
+    function follow(e){
+      if(!compact.matches || e.touches.length !== 1){ touching = false; return; }
+      if(!touching && !e.target.closest(".intro-photo, .intro-name, .intro-k, .foot-name")) return;
+      var finger = e.touches[0];
+      mx = finger.clientX; my = finger.clientY; touching = true;
+    }
+    function release(){
+      if(touching) lastTouch = performance.now();
+      touching = false;
+    }
+    zone.addEventListener("touchstart", follow, {passive:true});
+    zone.addEventListener("touchmove", follow, {passive:true});
+    zone.addEventListener("touchend", release, {passive:true});
+    zone.addEventListener("touchcancel", release, {passive:true});
     new IntersectionObserver(function(es){ visible = es[0].isIntersecting; }).observe(el);
     (function loop(now){
       requestAnimationFrame(loop);
-      if(!visible || (compact && compact.matches)) return;
+      if(!visible) return;
       var box = el.getBoundingClientRect(), tx, ty;
-      if(on){ tx = mx; ty = my; }
+      var mobile = compact.matches, touch = mobile && (touching || now - lastTouch < 360);
+      var radius = mobile ? Math.min(rad, Math.max(88, box.width * (isName ? .52 : .38))) : rad;
+      if(touch){
+        tx = Math.max(box.left, Math.min(box.right, mx));
+        ty = Math.max(box.top + box.height * .22, Math.min(box.bottom - box.height * .22, my));
+      } else if(on){ tx = mx; ty = my; }
       else {
-        var ph = 0.5 - 0.5 * Math.cos((now - t0) / 5200 * Math.PI * 2);
-        tx = box.left - rad * 0.3 + (box.width + rad * 0.6) * ph; ty = box.top + box.height / 2;
+        var phase = (now - t0) / 5200 * Math.PI * 2;
+        var ph = 0.5 - 0.5 * Math.cos(phase);
+        tx = box.left - radius * 0.3 + (box.width + radius * 0.6) * ph;
+        ty = box.top + box.height * (mobile && isName ? .5 - .17 * Math.sin(phase) : .5);
       }
       if(px === null){ px = tx; py = ty; }
-      px += (tx - px) * 0.08; py += (ty - py) * 0.08;
+      var ease = touch ? .28 : .08;
+      px += (tx - px) * ease; py += (ty - py) * ease;
       var rs = chars.map(function(s){ return s.getBoundingClientRect(); });
       chars.forEach(function(s, i){
         var r = rs[i], d = Math.hypot(px - (r.left + r.width / 2), py - (r.top + r.height / 2));
-        var k = Math.max(0, 1 - d / rad); k = k * k * (3 - 2 * k);
+        var k = Math.max(0, 1 - d / radius); k = k * k * (3 - 2 * k);
         s.style.setProperty("--w", Math.round(min + (max - min) * k));
       });
     })(performance.now());
