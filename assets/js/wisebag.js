@@ -61,6 +61,28 @@
       dialog.showModal();
     }));
   }
+  const openSeries = document.querySelector('.view-series');
+  const cover = document.querySelector('.heading .photo');
+  if (openSeries && cover) {
+    openSeries.hidden = false;
+    openSeries.addEventListener('click', () => cover.click());
+  }
+
+  // Horizontal swipes advance the photo viewer. Leave pinch zoom to the browser.
+  let start;
+  preview.addEventListener('touchstart', event => {
+    start = event.touches.length === 1 && dialog.classList.contains('photos') ? event.touches[0] : null;
+  }, {passive:true});
+  preview.addEventListener('touchcancel', () => { start = null; });
+  preview.addEventListener('touchend', event => {
+    if (!start) return;
+    const dx = event.changedTouches[0].clientX - start.clientX;
+    const dy = event.changedTouches[0].clientY - start.clientY;
+    start = null;
+    if (window.visualViewport && window.visualViewport.scale > 1) return;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > 1.5 * Math.abs(dy)) show(current + (dx < 0 ? 1 : -1));
+  }, {passive:true});
+
   dialog.addEventListener('click', event => {
     if (event.target === dialog || event.target.closest('[data-close]')) dialog.close();
     const button = event.target.closest('[data-step]');

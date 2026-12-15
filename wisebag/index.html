@@ -13,17 +13,18 @@
   <meta property="og:title" content="Wisebag · Design system para um app de viagens | Larissa Antunes">
   <meta property="og:description" content="Design system no Figma para o app Wisebag. Compare tokens nos temas claro e escuro, veja seis estados do item da mala e explore as telas de preparação da viagem.">
   <meta property="og:url" content="https://larissa.s3tor.com/wisebag/">
-  <meta property="og:image" content="https://larissa.s3tor.com/assets/img/wisebag/wisebag-viagem.jpg">
-  <meta property="og:image:alt" content="Telas do Wisebag para escolher as atividades em Barcelona e a mala de cabine.">
+  <meta property="og:image" content="https://larissa.s3tor.com/assets/img/wisebag/wisebag-coral.jpg">
+  <meta property="og:image:alt" content="Barcelona, a abertura do Wisebag e o controle de peso em três celulares sobre uma mala coral.">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="750">
+  <meta name="twitter:image" content="https://larissa.s3tor.com/assets/img/wisebag/wisebag-coral.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;display=swap" rel="stylesheet">
-  <link href="../assets/css/wisebag.css?v=wb4" rel="stylesheet">
-  <script defer src="../assets/js/wisebag.js?v=wb4"></script>
+  <link href="../assets/css/wisebag.css?v=wb5" rel="stylesheet">
+  <script defer src="../assets/js/wisebag.js?v=wb5"></script>
 <link rel="stylesheet" href="/assets/css/type.css?v=wb3">
 </head>
 <body>
@@ -38,19 +39,27 @@
   <main id="main" class="wrap">
     <div class="heading">
       <div><p class="eyebrow">Design system &nbsp;·&nbsp; Mobile &nbsp;·&nbsp; 2026</p>
-      <h1>Wisebag</h1></div>
-      <p class="intro">Criei o design system do Wisebag, um app que sugere o que levar na mala de acordo com o roteiro, o clima e as atividades de cada parada.</p>
+      <h1>Wisebag</h1>
+        <p class="intro">Criei o design system do Wisebag, um app que sugere o que levar na mala de acordo com o roteiro, o clima e as atividades de cada parada.</p>
+        <button type="button" class="view-series" aria-haspopup="dialog" hidden>
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          Ver as 13 imagens
+        </button>
+      </div>
+      <a class="photo" href="../assets/img/wisebag/01-capa-1920.webp" aria-label="Ampliar · Wisebag" data-caption="Wisebag">
+          <img alt="Barcelona, a abertura do Wisebag e o controle de peso em três celulares sobre uma mala coral." src="../assets/img/wisebag/01-capa-800.webp" srcset="../assets/img/wisebag/01-capa-800.webp 800w, ../assets/img/wisebag/01-capa-1920.webp 1920w" sizes="(max-width:800px) 90vw, (max-width:1466px) 53vw, 770px" width="800" height="500" fetchpriority="high" decoding="async">
+        </a>
     </div>
-    <div class="travel-series packing" role="group" aria-label="Preparação da viagem">
+    <div class="travel-series packing" role="group" aria-label="Perfil, atividades e previsão do tempo">
       <div class="travel-photos" id="packing-photos">
-        <a class="photo" href="../assets/img/wisebag/viagem-barcelona-1440.webp" aria-label="Ampliar · Atividades em Barcelona" data-caption="Atividades em Barcelona">
-          <img alt="Na tela de Barcelona, turismo urbano e praia ou piscina estão selecionados para a primeira parada." src="../assets/img/wisebag/viagem-barcelona-640.webp" srcset="../assets/img/wisebag/viagem-barcelona-640.webp 640w, ../assets/img/wisebag/viagem-barcelona-1440.webp 1440w" sizes="(max-width:740px) 81vw, (max-width:1466px) 30vw, 432px" width="640" height="800" fetchpriority="high" decoding="async">
+        <a class="photo" href="../assets/img/wisebag/02-perfil-1920.webp" aria-label="Ampliar · Perfil de viagem" data-caption="Perfil de viagem">
+          <img alt="Entre os três perfis, a opção selecionada permite repetir algumas peças e levar uma opção extra." src="../assets/img/wisebag/02-perfil-800.webp" srcset="../assets/img/wisebag/02-perfil-800.webp 800w, ../assets/img/wisebag/02-perfil-1920.webp 1920w" sizes="(max-width:740px) 81vw, (max-width:1466px) 30vw, 430px" width="800" height="500" loading="lazy" decoding="async">
         </a>
-        <a class="photo" href="../assets/img/wisebag/viagem-cabine-1440.webp" aria-label="Ampliar · Escolha da bagagem" data-caption="Escolha da bagagem">
-          <img alt="Uma mala de cabine selecionada para a viagem." src="../assets/img/wisebag/viagem-cabine-640.webp" srcset="../assets/img/wisebag/viagem-cabine-640.webp 640w, ../assets/img/wisebag/viagem-cabine-1440.webp 1440w" sizes="(max-width:740px) 81vw, (max-width:1466px) 30vw, 432px" width="640" height="800" decoding="async">
+        <a class="photo" href="../assets/img/wisebag/03-barcelona-1920.webp" aria-label="Ampliar · Atividades em Barcelona" data-caption="Atividades em Barcelona">
+          <img alt="Barcelona é a primeira parada. A pessoa selecionou turismo urbano e praia ou piscina." src="../assets/img/wisebag/03-barcelona-800.webp" srcset="../assets/img/wisebag/03-barcelona-800.webp 800w, ../assets/img/wisebag/03-barcelona-1920.webp 1920w" sizes="(max-width:740px) 81vw, (max-width:1466px) 30vw, 430px" width="800" height="500" loading="lazy" decoding="async">
         </a>
-        <a class="photo" href="../assets/img/wisebag/viagem-temas-1440.webp" aria-label="Ampliar · A lista nos dois temas" data-caption="A lista nos dois temas">
-          <img alt="Dois celulares sobre as roupas mostram a mesma lista em tema claro e escuro, com 24 dos 32 itens conferidos." src="../assets/img/wisebag/viagem-temas-640.webp" srcset="../assets/img/wisebag/viagem-temas-640.webp 640w, ../assets/img/wisebag/viagem-temas-1440.webp 1440w" sizes="(max-width:740px) 81vw, (max-width:1466px) 30vw, 432px" width="640" height="800" decoding="async">
+        <a class="photo" href="../assets/img/wisebag/04-clima-1920.webp" aria-label="Ampliar · Clima por parada" data-caption="Clima por parada">
+          <img alt="A previsão indica de 19 a 27 °C em Barcelona e de 14 a 22 °C em Paris. Cada destino tem uma sugestão de roupa." src="../assets/img/wisebag/04-clima-800.webp" srcset="../assets/img/wisebag/04-clima-800.webp 800w, ../assets/img/wisebag/04-clima-1920.webp 1920w" sizes="(max-width:740px) 81vw, (max-width:1466px) 30vw, 430px" width="800" height="500" loading="lazy" decoding="async">
         </a>
       </div>
     </div>
@@ -144,6 +153,21 @@
         </div>
         <p>Em uma viagem com duas paradas, o clima e as atividades podem mudar de uma cidade para outra. Separei as escolhas por destino e reuni tudo em uma revisão antes de gerar a lista. Ao final da conferência, a tela inicial passa a destacar os lembretes da saída.</p>
       </div>
+      <div class="travel-series itinerary" role="group" aria-label="Sugestão de roupa, mala de cabine e estimativa de peso">
+      <div class="travel-photos" id="itinerary-photos">
+        <a class="photo" href="../assets/img/wisebag/05-casaco-paris-1920.webp" aria-label="Ampliar · Casaco para Paris" data-caption="Casaco para Paris">
+          <img alt="A previsão de chuva e frio em Paris explica a sugestão de levar um casaco. A pessoa pode adicioná-lo à mala." src="../assets/img/wisebag/05-casaco-paris-800.webp" srcset="../assets/img/wisebag/05-casaco-paris-800.webp 800w, ../assets/img/wisebag/05-casaco-paris-1920.webp 1920w" sizes="(max-width:740px) 81vw, (max-width:1466px) 30vw, 430px" width="800" height="500" loading="lazy" decoding="async">
+        </a>
+        <a class="photo" href="../assets/img/wisebag/06-mala-cabine-1920.webp" aria-label="Ampliar · Mala de cabine" data-caption="Mala de cabine">
+          <img alt="Na seleção de bagagem, uma mala de cabine coral está selecionada. É possível mudar a quantidade." src="../assets/img/wisebag/06-mala-cabine-800.webp" srcset="../assets/img/wisebag/06-mala-cabine-800.webp 800w, ../assets/img/wisebag/06-mala-cabine-1920.webp 1920w" sizes="(max-width:740px) 81vw, (max-width:1466px) 30vw, 430px" width="800" height="500" loading="lazy" decoding="async">
+        </a>
+        <a class="photo" href="../assets/img/wisebag/07-peso-estimado-1920.webp" aria-label="Ampliar · Peso estimado da mala" data-caption="Peso estimado da mala">
+          <img alt="A estimativa soma os 4 kg da mala vazia aos 9,34 kg dos itens e compara o total de 13,34 kg ao limite de 23 kg." src="../assets/img/wisebag/07-peso-estimado-800.webp" srcset="../assets/img/wisebag/07-peso-estimado-800.webp 800w, ../assets/img/wisebag/07-peso-estimado-1920.webp 1920w" sizes="(max-width:740px) 81vw, (max-width:1466px) 30vw, 430px" width="800" height="500" loading="lazy" decoding="async">
+        </a>
+      </div>
+    </div>
+      <details class="screen-flow">
+        <summary>Explorar as quatro telas do fluxo</summary>
       <div class="gallery">
         <a class="shot" href="../assets/img/wisebag/rota.webp" aria-label="Ampliar · Rota e clima" data-caption="Rota e clima">
         <img src="../assets/img/wisebag/rota.webp" alt="Datas de Barcelona e Paris e a faixa de temperaturas do roteiro." class="" width="390" height="844" loading="lazy" decoding="async">
@@ -162,6 +186,7 @@
         <span>Mala conferida<svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M9 20H4v-5m11 5h5v-5"/></svg></span>
       </a>
       </div>
+      </details>
     </section>
 
     <section class="chapter engineering" id="engineering" aria-labelledby="engineering-title">
@@ -196,19 +221,41 @@
       </fieldset>
     </section>
 
-    <div class="travel-series departure" role="group" aria-label="Da pesagem ao embarque">
-      <div class="travel-photos" id="departure-photos">
-        <a class="photo" href="../assets/img/wisebag/viagem-peso-1440.webp" aria-label="Ampliar · Peso da mala despachada" data-caption="Peso da mala despachada">
-          <img alt="A tela separa os 4 kg da mala dos 9,34 kg dos itens e compara a soma ao limite de 23 kg." src="../assets/img/wisebag/viagem-peso-640.webp" srcset="../assets/img/wisebag/viagem-peso-640.webp 640w, ../assets/img/wisebag/viagem-peso-1440.webp 1440w" sizes="(max-width:740px) 81vw, (max-width:1466px) 30vw, 432px" width="640" height="800" loading="lazy" decoding="async">
+    <div class="travel-series weight" role="group" aria-label="Peso, volume e redistribuição dos itens">
+      <div class="travel-photos" id="weight-photos">
+        <a class="photo" href="../assets/img/wisebag/08-peso-espaco-1920.webp" aria-label="Ampliar · Peso e espaço" data-caption="Peso e espaço">
+          <img alt="Mesmo com 55% de espaço disponível, a estimativa máxima fica a 120 g do limite de peso." src="../assets/img/wisebag/08-peso-espaco-800.webp" srcset="../assets/img/wisebag/08-peso-espaco-800.webp 800w, ../assets/img/wisebag/08-peso-espaco-1920.webp 1920w" sizes="(max-width:740px) 81vw, (max-width:1466px) 30vw, 430px" width="800" height="500" loading="lazy" decoding="async">
         </a>
-        <a class="photo" href="../assets/img/wisebag/viagem-lembrete-1440.webp" aria-label="Ampliar · Lembrete de saída" data-caption="Lembrete de saída">
-          <img alt="O celular ainda na tomada mostra um lembrete para pegar o carregador, último item da lista." src="../assets/img/wisebag/viagem-lembrete-640.webp" srcset="../assets/img/wisebag/viagem-lembrete-640.webp 640w, ../assets/img/wisebag/viagem-lembrete-1440.webp 1440w" sizes="(max-width:740px) 81vw, (max-width:1466px) 30vw, 432px" width="640" height="800" loading="lazy" decoding="async">
+        <a class="photo" href="../assets/img/wisebag/09-mover-item-1920.webp" aria-label="Ampliar · Mover um item" data-caption="Mover um item">
+          <img alt="Ao mover um par de tênis de 800 g para a mala de cabine, o peso da mala despachada passa de 22,88 para 22,08 kg." src="../assets/img/wisebag/09-mover-item-800.webp" srcset="../assets/img/wisebag/09-mover-item-800.webp 800w, ../assets/img/wisebag/09-mover-item-1920.webp 1920w" sizes="(max-width:740px) 81vw, (max-width:1466px) 30vw, 430px" width="800" height="500" loading="lazy" decoding="async">
         </a>
-        <a class="photo" href="../assets/img/wisebag/viagem-embarque-1440.webp" aria-label="Ampliar · Embarque para Barcelona" data-caption="Embarque para Barcelona">
-          <img alt="Ao lado da janela do avião, o Wisebag mostra a primeira parada e os 32 itens conferidos." src="../assets/img/wisebag/viagem-embarque-640.webp" srcset="../assets/img/wisebag/viagem-embarque-640.webp 640w, ../assets/img/wisebag/viagem-embarque-1440.webp 1440w" sizes="(max-width:740px) 81vw, (max-width:1466px) 30vw, 432px" width="640" height="800" loading="lazy" decoding="async">
+        <a class="photo" href="../assets/img/wisebag/10-redistribuir-peso-1920.webp" aria-label="Ampliar · Simulação de peso" data-caption="Simulação de peso">
+          <img alt="Dois celulares mostram a estimativa de peso e como a transferência do tênis afeta cada bagagem antes da confirmação." src="../assets/img/wisebag/10-redistribuir-peso-800.webp" srcset="../assets/img/wisebag/10-redistribuir-peso-800.webp 800w, ../assets/img/wisebag/10-redistribuir-peso-1920.webp 1920w" sizes="(max-width:740px) 81vw, (max-width:1466px) 30vw, 430px" width="800" height="500" loading="lazy" decoding="async">
         </a>
       </div>
     </div>
+    <section class="chapter" aria-labelledby="reminders">
+      <div class="split">
+        <div>
+          <p class="eyebrow"><span>05</span> Notificações push</p>
+          <h2 id="reminders">Quando vale enviar um lembrete?</h2>
+        </div>
+        <p>O critério é avisar enquanto a pessoa ainda pode agir. Se a previsão para Paris indicar uma queda brusca de temperatura, a proposta é sugerir um casaco apenas se a lista ainda não incluir um. Já o carregador costuma ficar na tomada até a última hora. Se for o único item pendente, o lembrete de saída pergunta “Já pegou o carregador?”</p>
+      </div>
+      <div class="travel-series departure" role="group" aria-label="Da conferência ao embarque">
+      <div class="travel-photos" id="departure-photos">
+        <a class="photo" href="../assets/img/wisebag/11-temas-1920.webp" aria-label="Ampliar · A lista nos dois temas" data-caption="A lista nos dois temas">
+          <img alt="Dois celulares sobre roupas dobradas mostram a mesma lista em tema claro e escuro, com 24 dos 32 itens conferidos." src="../assets/img/wisebag/11-temas-800.webp" srcset="../assets/img/wisebag/11-temas-800.webp 800w, ../assets/img/wisebag/11-temas-1920.webp 1920w" sizes="(max-width:740px) 81vw, (max-width:1466px) 30vw, 430px" width="800" height="500" loading="lazy" decoding="async">
+        </a>
+        <a class="photo" href="../assets/img/wisebag/12-lembrete-1920.webp" aria-label="Ampliar · Lembrete de saída" data-caption="Lembrete de saída">
+          <img alt="Às 6h40, o celular ainda na tomada mostra um lembrete para pegar o carregador, último item da lista." src="../assets/img/wisebag/12-lembrete-800.webp" srcset="../assets/img/wisebag/12-lembrete-800.webp 800w, ../assets/img/wisebag/12-lembrete-1920.webp 1920w" sizes="(max-width:740px) 81vw, (max-width:1466px) 30vw, 430px" width="800" height="500" loading="lazy" decoding="async">
+        </a>
+        <a class="photo" href="../assets/img/wisebag/13-embarque-1920.webp" aria-label="Ampliar · Embarque para Barcelona" data-caption="Embarque para Barcelona">
+          <img alt="Na janela do avião, o Wisebag mostra a primeira parada do roteiro e os 32 itens conferidos." src="../assets/img/wisebag/13-embarque-800.webp" srcset="../assets/img/wisebag/13-embarque-800.webp 800w, ../assets/img/wisebag/13-embarque-1920.webp 1920w" sizes="(max-width:740px) 81vw, (max-width:1466px) 30vw, 430px" width="800" height="500" loading="lazy" decoding="async">
+        </a>
+      </div>
+    </div>
+    </section>
   </main>
   <footer class="wrap">
     <a class="back" href="../#trabalhos"><svg class="arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-8-8 8 8-8 8"/></svg>Todos os trabalhos</a>

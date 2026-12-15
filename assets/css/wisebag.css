@@ -32,32 +32,42 @@ nav a {display:inline-flex; align-items:center; min-height:44px}
 nav a:first-child {font-size:.85rem; color:var(--muted)}
 .back .arrow {transform:rotate(180deg)}
 .heading,.split {display:grid; grid-template-columns:1fr 1fr; align-items:end; gap:6%}
-.heading {padding:clamp(44px,5vw,78px) 0 clamp(36px,4.6vw,68px)}
+.heading {padding:clamp(36px,4vw,64px) 0; grid-template-columns:minmax(0,37fr) minmax(0,58fr); gap:5%; align-items:center}
+.heading .intro {margin-top:clamp(16px,1.8vw,30px)}
+.view-series:not([hidden]) {display:inline-flex; align-items:center; gap:10px; padding:0 18px; min-height:46px; border:1px solid #47484a; border-radius:40px; color:var(--text); font-size:.95rem; margin-top:clamp(20px,2.1vw,32px)}
+.view-series svg {color:var(--accent)}
+.view-series:hover {border-color:var(--accent)}
+.screen-flow {margin-top:clamp(14px,2.1vw,32px); border-block:1px solid var(--line)}
+.screen-flow summary {display:flex; justify-content:space-between; align-items:center; gap:16px; padding-block:18px; cursor:pointer; list-style:none}
+.screen-flow summary::-webkit-details-marker {display:none}
+.screen-flow summary::after {content:"+"; color:var(--accent); font-size:1.5rem; line-height:1}
+.screen-flow[open] summary::after {content:"−"}
+.screen-flow[open] .gallery {margin:18px 0 32px}
 .eyebrow {font:440 clamp(.78rem,1vw,.91rem)/1.55 var(--label); color:var(--accent); letter-spacing:.005em}
 .eyebrow span {display:inline-flex; align-items:center; gap:12px; margin-right:8px}
 .eyebrow span::after {content:""; height:1px; width:28px; background:currentColor; opacity:.72}
-h1 {font-size:clamp(5rem,10.1vw,9.7rem); letter-spacing:-.08em; line-height:1; margin:14px 0 0 -.042em}
-.intro {font-size:clamp(1.15rem,1.95vw,1.83rem); letter-spacing:-.03em; line-height:1.36; color:#dcddda; padding-bottom:.15em; max-width:40ch}
+h1 {font-size:clamp(4.5rem,8.2vw,7.55rem); letter-spacing:-.08em; line-height:1; margin:14px 0 0 -.042em}
+.intro {font-size:clamp(1.12rem,1.57vw,1.5rem); letter-spacing:-.03em; line-height:1.36; color:#dcddda; padding-bottom:.15em; max-width:40ch}
 
 /* Photographs and the interface walkthrough use separate viewing sequences. */
 .travel-photos {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(10px,1.15vw,18px)}
 .photo {display:block; cursor:zoom-in; border-radius:clamp(14px,1.5vw,22px); background:#191b1f; position:relative}
-.photo img {aspect-ratio:4/5; border-radius:inherit}
+.photo img {aspect-ratio:8/5; border-radius:inherit}
 .photo::after {content:""; position:absolute; right:16px; bottom:16px; width:40px; height:40px; border:1px solid #ffffff44; border-radius:50%; opacity:0; background:
   linear-gradient(white,white) center/14px 1.5px no-repeat,
   linear-gradient(white,white) center/1.5px 14px no-repeat,#0b0c0daa}
 .photo:focus-visible::after {opacity:1}
 @media(hover:hover){.photo:hover::after {opacity:1}}
 @media(prefers-reduced-motion:no-preference){.photo::after {transition:opacity .18s ease}}
-.departure {margin-top:clamp(44px,5vw,80px)}
+.weight {margin-top:clamp(44px,5vw,80px)}
 .travel-steps {display:none}
-dialog.photos {width:min(94vw,1050px,calc((100vh - 130px) * .8)); width:min(94vw,1050px,calc((100dvh - 130px) * .8))}
-dialog.photos .preview {border-radius:16px; aspect-ratio:4/5}
+dialog.photos {width:min(94vw,1440px,calc((100vh - 130px) * 1.6)); width:min(94vw,1440px,calc((100dvh - 130px) * 1.6))}
+dialog.photos .preview {touch-action:pan-y pinch-zoom; border-radius:clamp(10px,1.2vw,18px); aspect-ratio:8/5}
 dialog.photos .viewer-bar {margin-inline:0; font-size:1rem}
 dialog.photos #viewer-title {flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
 @media(max-width:740px) {
   .travel-photos {display:flex; gap:12px; margin:-6px -5vw -6px 0; padding-block:6px; padding-right:5vw; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:thin; overscroll-behavior-x:contain}
-  .photo {flex:0 0 90%; scroll-snap-align:center}
+  .travel-photos .photo {flex:0 0 90%; scroll-snap-align:center}
   .photo:first-child {scroll-snap-align:start}
   .photo:last-child {scroll-snap-align:end}
   .photo:focus-visible {outline-offset:-4px; outline-color:white}
@@ -67,12 +77,13 @@ dialog.photos #viewer-title {flex:1; min-width:0; white-space:nowrap; overflow:h
   .travel-steps button::before {content:""; height:3px; border-radius:3px; width:36px; background:#535456}
   .travel-steps button[aria-current=true]::before {background:var(--accent)}
   .travel-steps button:focus-visible {outline-offset:-4px}
-  .packing+.chapter {margin-top:36px}
-  .departure {margin-top:30px}
+  .travel-series+.chapter {margin-top:36px}
+  .weight {margin-top:30px}
+  .screen-flow {margin-top:4px; font-size:1rem}
   body:has(.departure) footer {margin-top:34px}
 }
 @media(max-height:480px) {
-  dialog.photos {width:min(94vw,calc((100dvh - 104px) * .8))}
+  dialog.photos {width:min(94vw,calc((100dvh - 104px) * 1.6))}
   dialog.photos .viewer-bar {min-height:48px; font-size:.85rem}
 }
 
@@ -145,11 +156,15 @@ html:has(dialog[open]) {overflow:hidden}
 @media(max-width:1020px) {
   .variants {grid-template-columns:repeat(2,minmax(0,1fr))}
   .sample .device {width:min(80%,300px)}
+  .heading .eyebrow {font-size:.69rem}
   .gallery {gap:16px}
   .shot span {font-size:.88rem}
 }
 @media(max-width:800px) {
   .heading,.split {grid-template-columns:1fr; gap:22px}
+  .heading {padding:34px 0 14px}
+  .heading .intro {max-width:52ch}
+  .view-series:not([hidden]) {font-size:.9rem; min-height:44px; margin-top:17px}
   .intro {max-width:48ch; font-size:1.17rem}
   h1 {font-size:clamp(4.5rem,18vw,6.5rem)}
   h2 {max-width:18ch; font-size:clamp(2.25rem,7.2vw,3.1rem); margin-top:15px}

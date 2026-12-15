@@ -442,8 +442,9 @@ body.lock .top-nav{opacity:0;pointer-events:none}.top-nav{transition:opacity .3s
 @media (max-width:860px){.c-brief{grid-template-columns:1fr}}
 .c-brief{border-bottom:0;margin-bottom:0;padding-bottom:30px}
 
-/* Keep the two portrait covers independent on narrow project cards. */
-.w-link .w-media.wb-pair img{inset:0 auto 0 0;width:50%;height:100%;transform:none}
-.w-link .w-media.wb-pair img+img{left:50%}
-.s-item[href="wisebag/"]{transform:none}
+/* Preserve the full landscape cover, including the two outer phones. */
+.w-row.is-feat .w-link[href="wisebag/"]{min-height:0}
+.w-media.wb-cover{aspect-ratio:8/5;width:100%;align-self:center}
+.w-link .w-media.wb-cover img{inset:0;height:100%;object-fit:contain;transform:none}
+.s-item[href="wisebag/"]{transform:none;width:clamp(264px,27.6vw,384px);aspect-ratio:8/5}
 .s-item[href="wisebag/"] img{transform:none;filter:none}

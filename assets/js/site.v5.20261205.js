@@ -83,7 +83,7 @@
   var track = $(".strip-track");
   if(track && !reduce){
     var x = 0, vel = 0, prevY = window.scrollY, half = 0, hover = false, items = $$(".s-item", track);
-    function measure(){ half = track.scrollWidth / 2; }
+    function measure(){ half = items[items.length / 2].offsetLeft - items[0].offsetLeft; }
     measure(); window.addEventListener("resize", measure);
     track.addEventListener("mouseenter", function(){ hover = true; });
     track.addEventListener("mouseleave", function(){ hover = false; });
@@ -154,6 +154,15 @@
   /* página de case: rota pelo endereço e imagem que expande */
   var panel = $("#cases"), scroller = $("#casesScroll"), pos = $("#casePos");
   var arts = $$(".case"), current = -1, lastFocus = null, figObs = null, pendingFrom = null;
+  // Standalone cases share the order of the project list with the inline cases.
+  var projects = $$(".w-list .w-link");
+  function projectIndex(i){
+    return projects.findIndex(function(link){ return link.hash === "#" + arts[i].id; });
+  }
+  function stepProject(delta){
+    var index = (projectIndex(current) + delta + projects.length) % projects.length;
+    location.href = projects[index].href;
+  }
   function pad(n){ return (n < 10 ? "0" : "") + n; }
   function flip(fromImg, toFig){
     if(!fromImg || !toFig || reduce) return;
@@ -176,7 +185,7 @@
     if(menu && menu.classList.contains("open")) setMenu(false);
     arts.forEach(function(a, k){ a.hidden = k !== i; });
     current = i;
-    pos.textContent = pad(i + 1) + " / " + pad(arts.length);
+    pos.textContent = pad(projectIndex(i) + 1) + " / " + pad(projects.length);
     panel.hidden = false; lock(true);
     scroller.scrollTop = 0;
     requestAnimationFrame(function(){
@@ -202,7 +211,7 @@
   document.addEventListener("click", function(e){
     var t = e.target.closest("[data-close]"); if(t){ e.preventDefault(); close(); return; }
     var s = e.target.closest("[data-step]");
-    if(s && current > -1){ e.preventDefault(); location.hash = arts[(current + Number(s.dataset.step) + arts.length) % arts.length].id; return; }
+    if(s && current > -1){ e.preventDefault(); stepProject(Number(s.dataset.step)); return; }
     var toc = e.target.closest(".c-toc a");
     if(toc){ e.preventDefault(); var tg = $(toc.getAttribute("href")); if(tg) tg.scrollIntoView({behavior: reduce ? "auto" : "smooth", block:"start"}); return; }
     var w = e.target.closest(".w-link");
@@ -214,8 +223,8 @@
     if(e.key === "Escape" && menu && menu.classList.contains("open")){ setMenu(false); menuBtn.focus(); return; }
     if(current < 0) return;
     if(e.key === "Escape") close();
-    else if(e.key === "ArrowRight") location.hash = arts[(current + 1) % arts.length].id;
-    else if(e.key === "ArrowLeft") location.hash = arts[(current - 1 + arts.length) % arts.length].id;
+    else if(e.key === "ArrowRight") stepProject(1);
+    else if(e.key === "ArrowLeft") stepProject(-1);
   });
   route();
 })();
