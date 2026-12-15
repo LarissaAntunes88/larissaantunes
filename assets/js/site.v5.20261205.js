@@ -281,6 +281,21 @@
       var s = document.createElement("span"); s.className = "ch"; s.setAttribute("aria-hidden", "true");
       s.textContent = c === " " ? "\u00a0" : c; el.appendChild(s); return s;
     });
+    // Use the real, wrapping name on narrow screens. Keep the desktop weight effect.
+    var compact = el.closest('.intro-name') && window.matchMedia('(max-width:760px)');
+    if(compact){
+      function layoutName(){
+        if(compact.matches){
+          el.textContent = txt;
+          el.removeAttribute('aria-label');
+        } else {
+          el.replaceChildren(...chars);
+          el.setAttribute('aria-label', txt);
+        }
+      }
+      if(compact.matches) layoutName();
+      compact.addEventListener('change', layoutName);
+    }
     if(reduce){ chars.forEach(function(s){ s.style.setProperty("--w", Math.round((min + max) / 2)); }); return; }
     var zone = el.closest(".foot") || el.closest(".hero") || el;
     var mx = 0, my = 0, on = false, px = null, py = 0, visible = true, t0 = performance.now() - idx * 2600;
@@ -291,7 +306,7 @@
     new IntersectionObserver(function(es){ visible = es[0].isIntersecting; }).observe(el);
     (function loop(now){
       requestAnimationFrame(loop);
-      if(!visible) return;
+      if(!visible || (compact && compact.matches)) return;
       var box = el.getBoundingClientRect(), tx, ty;
       if(on){ tx = mx; ty = my; }
       else {
