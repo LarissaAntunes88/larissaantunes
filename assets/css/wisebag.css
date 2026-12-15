@@ -1,0 +1,176 @@
+/* Wisebag, case study */
+:root {
+  color-scheme: dark;
+  --bg:#0b0c0d;
+  --text:#f4f3ef;
+  --muted:#babbbd;
+  --accent:#ff8071;
+  --line:#333436;
+  --mono:"IBM Plex Mono",monospace;
+  --radius:clamp(16px,2vw,28px);
+}
+* {box-sizing:border-box}
+body {margin:0; background:var(--bg); color:var(--text); font:400 17px/1.5 Geist,Inter,Arial,sans-serif; -webkit-font-smoothing:antialiased}
+.wrap {width:min(90%,1320px); margin-inline:auto}
+a,button {color:inherit; text-decoration:none}
+button {background:none; border:0; cursor:pointer; font:inherit}
+button:hover, a:hover {color:var(--accent)}
+:focus-visible {outline:3px solid var(--accent); outline-offset:5px}
+.sr,.skip:not(:focus) {position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; border:0}
+.skip:focus {position:absolute; top:12px; left:5%; padding:12px; background:var(--bg)}
+h1,h2,h3,p,dl,dd,figure,fieldset {margin:0}
+h1,h2,h3 {font-weight:450; line-height:1.02; letter-spacing:-.05em; text-wrap:balance}
+p {text-wrap:pretty}
+img {display:block; width:100%; height:auto}
+strong {color:var(--text); font-weight:500}
+header,nav,footer,.back,footer a,.viewer-bar {display:flex; justify-content:space-between; align-items:center; gap:10px}
+header,footer {min-height:76px; font-size:.95rem}
+header {border-bottom:1px solid var(--line)}
+header span {color:#a0a1a1; margin-left:4px}
+nav {gap:26px}
+nav a {display:inline-flex; align-items:center; min-height:44px}
+nav a:first-child {font-size:.85rem; color:var(--muted)}
+.back .arrow {transform:rotate(180deg)}
+.heading,.split {display:grid; grid-template-columns:1fr 1fr; align-items:end; gap:6%}
+.heading {padding:clamp(44px,5vw,78px) 0 clamp(36px,4.6vw,68px)}
+.eyebrow {font:500 clamp(.72rem,1vw,.86rem)/1.4 var(--mono); text-transform:uppercase; color:var(--accent); letter-spacing:.06em}
+h1 {font-size:clamp(5rem,10.1vw,9.7rem); letter-spacing:-.08em; line-height:1; margin:14px 0 0 -.042em}
+.intro {font-size:clamp(1.15rem,1.95vw,1.83rem); letter-spacing:-.03em; line-height:1.36; color:#dcddda; padding-bottom:.15em; max-width:40ch}
+
+/* A responsive composition of exported Figma frames */
+.scene {position:relative; isolation:isolate; overflow:hidden; aspect-ratio:2.08; border-radius:var(--radius);
+  background:radial-gradient(ellipse at 45% 5%,#ffe7d6 0%,#ffc6b0 30%,transparent 72%),linear-gradient(120deg,#ff9680,#ff584c 64%,#d54137)}
+.path {position:absolute; inset:0; width:100%; height:100%; opacity:.32}
+.device {position:relative; background:linear-gradient(142deg,#626260,#c0bfb7 23%,#3c3a39 34%,#e4e4db 51%,#86847d 58%,#323230 92%,#b2ada6);
+  border-radius:14.4% / 7%; padding:1%; box-shadow:0 0 0 .7px #24211fa8,inset 0 0 1.5px 1px #fff8}
+.device::before,.device::after {position:absolute; content:""; top:25%; left:-.56%; width:.65%; height:7%; border-radius:2px 0 0 2px; background:linear-gradient(#46433f,#969490 10%,#6d6a68 94%,#312e2d); z-index:-1}
+.device::after {top:29%; right:-.59%; left:auto; height:11%; border-radius:0 2px 2px 0}
+.glass {background:#080809; padding:2.24%; border-radius:13.65% / 6.6%; box-shadow:0 0 .5px 1px #161616}
+.glass img {border-radius:11.95% / 5.55%}
+.scene .device {position:absolute; width:21.7%; padding:.29%; top:19%; box-shadow:0 0 0 .8px #34272675, inset 0 0 1px 1px #fff9,1px 4px 8px #361e1933,6px 16px 25px #5e1d173b,14px 36px 48px #60180e42}
+.scene .atividades {left:16.6%; transform:rotate(-11deg)}
+.scene .lista {right:16.6%; transform:rotate(11deg)}
+.scene .inicio-dark {z-index:1; width:23.6%; top:6.7%; left:38.2%}
+.chapter {margin-top:clamp(84px,9vw,144px); border-top:1px solid var(--line); padding-top:clamp(40px,5.3vw,82px)}
+h2 {font-size:clamp(2.55rem,4.8vw,4.85rem); margin:22px 0 0 -.04em; max-width:15ch}
+.split {align-items:start; margin-bottom:clamp(30px,4vw,60px)}
+.split>p,.copy>p:not(.eyebrow),.handoff p {font-size:clamp(1.02rem,1.37vw,1.23rem); color:var(--muted); line-height:1.58; letter-spacing:-.012em}
+.split>p {padding-top:.2em}
+
+/* The theme picker is a native radio group. All five swatches follow it, even without JS. */
+.colors {position:relative}
+.copy,.demo {width:46%; max-width:570px}
+.copy>p:not(.eyebrow) {margin-top:20px}
+.copy>p+p:not(.eyebrow) {margin-top:12px}
+.demo {border:0; padding:0; margin-top:28px; min-width:0}
+.modes {display:inline-flex; padding:4px; border:1px solid var(--line); background:#18191c; border-radius:40px}
+.modes label {display:flex; gap:8px; align-items:center; justify-content:center; min-width:106px; padding:0 18px; min-height:42px; font-size:.95rem; cursor:pointer; border-radius:32px; color:var(--muted)}
+.modes svg {width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round}
+#light:checked ~ .modes [for=light],#dark:checked ~ .modes [for=dark] {color:var(--bg); background:var(--text)}
+#light:focus-visible ~ .modes [for=light],#dark:focus-visible ~ .modes [for=dark] {outline:2px solid var(--accent); outline-offset:4px}
+.sample {display:grid; place-items:center; position:absolute; right:0; bottom:0; top:clamp(40px,5.3vw,82px); width:47%; border-radius:var(--radius); background:linear-gradient(135deg,#f2eae5,#d0cbc5); isolation:isolate}
+.sample .device {width:min(66%,314px); padding:min(.88%,4px); box-shadow:0 0 1px 1px #24211f55, 1px 5px 9px #0002,5px 22px 38px #281c1545}
+#dark:checked ~ .sample {background:linear-gradient(135deg,#414548,#222427)}
+#light:checked ~ * .night,#dark:checked ~ * .day {display:none}
+.swatches {margin-top:18px}
+.token,.token dt {display:flex; align-items:center; gap:16px}
+.token {justify-content:space-between; padding:12px 0; border-bottom:1px solid var(--line); font-size:1rem}
+.token i {border-radius:9px; width:38px; height:38px; flex-shrink:0; border:1px solid #fff2; background:var(--sun)}
+#dark:checked ~ .swatches i {background:var(--moon)}
+.token dd,.token code {font:400 .82rem/1.45 var(--mono); color:var(--muted)}
+.token code {display:block; color:#a6a7aa; margin-top:2px}
+
+/* Figma component variants and product screens */
+.variants {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1px; background:#d4d5d1; border-radius:var(--radius); overflow:hidden}
+.variant {padding:clamp(18px,2.4vw,36px); color:#112231; background:#f1f2ef; display:flex; flex-direction:column; align-items:center}
+.variant>div,.variant figcaption {width:min(100%,350px)}
+.variant>div {height:108px; display:flex; align-items:center}
+.variant img {border-radius:14px; background:white}
+.variant figcaption {margin-top:22px}
+h3 {font-size:clamp(1.23rem,1.6vw,1.5rem); letter-spacing:-.03em; font-weight:500}
+.variant p {font-size:.96rem; margin-top:9px; line-height:1.44; color:#45525a}
+.handoff {display:flex; align-items:baseline; gap:7%; margin-top:36px}
+.handoff h3 {color:var(--accent)}
+.handoff p {max-width:71ch}
+.gallery {display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(14px,2.4vw,38px)}
+.shot {cursor:zoom-in}
+.shot img {border-radius:10% / 4.62%}
+.shot span {display:flex; gap:6px; justify-content:space-between; align-items:center; font-size:1rem; margin-top:17px}
+.shot svg {flex-shrink:0; color:var(--accent)}
+footer {border-top:1px solid var(--line); margin-top:clamp(66px,9vw,148px); min-height:128px}
+dialog {background:transparent; border:0; padding:0; color:white; width:min(90vw,390px,calc((100vh - 136px) * .462)); width:min(90vw,390px,calc((100dvh - 136px) * .462)); max-height:100%; overflow:visible}
+dialog::backdrop {background:#070709ed}
+html:has(dialog[open]) {overflow:hidden}
+.preview {border-radius:7% / 3.25%}
+.viewer-bar {min-height:58px; margin:0 -8px}
+.viewer-bar button {display:flex; width:44px; height:44px; align-items:center; justify-content:center; border-radius:50%}
+.viewer-bar button:hover {background:#fff1}
+.count {font:400 .84rem var(--mono); color:var(--muted)}
+@media(prefers-reduced-motion:no-preference) {
+  .sample,.token i,.modes label {transition:background-color .24s ease,color .24s ease}
+  .shot img {transition:transform .32s ease}
+  .shot:hover img {transform:translateY(-5px)}
+}
+@media(max-width:1020px) {
+  .variants {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .scene {aspect-ratio:1.8}
+  .scene .device {width:25%; top:18%}
+  .scene .atividades {left:11.4%}
+  .scene .lista {right:11.4%}
+  .scene .inicio-dark {width:27%; left:36.5%; top:6.8%}
+  .sample .device {width:min(80%,300px)}
+  .gallery {gap:16px}
+  .shot span {font-size:.88rem}
+}
+@media(max-width:800px) {
+  .heading,.split {grid-template-columns:1fr; gap:22px}
+  .intro {max-width:48ch; font-size:1.17rem}
+  h1 {font-size:clamp(4.5rem,18vw,6.5rem)}
+  h2 {max-width:18ch; font-size:clamp(2.25rem,7.2vw,3.1rem); margin-top:15px}
+  .copy,.demo {width:100%; max-width:none}
+  .demo {display:grid; grid-template-columns: .9fr 1.1fr; gap:12px 5%; align-items:center}
+  .sample {position:static; width:100%; padding:24px 0; grid-row:1/3}
+  .modes {justify-self:start; align-self:end}
+  .swatches {margin-top:0; align-self:start}
+  .token {gap:8px; font-size:.92rem; padding:10px 0}
+  .token dt {gap:10px}
+  .token i {width:32px; height:32px}
+  .token code,.token dd {font-size:.72rem}
+  .gallery {grid-template-columns:repeat(2,minmax(0,1fr)); gap:36px 6%}
+  .shot span {font-size:1rem}
+  .handoff {flex-direction:column; gap:12px}
+  .variant figcaption {margin-top:12px}
+}
+@media(max-width:640px) {
+  .demo {display:flex; flex-direction:column; gap:20px}
+  .modes {align-self:center}
+  .sample .device {width:min(60%,250px)}
+  .swatches {width:100%}
+  .token {font-size:.94rem}
+  .token code,.token dd {font-size:clamp(.68rem,3vw,.8rem)}
+  .variants {grid-template-columns:1fr}
+  .variant {padding:25px 18px}
+  .variant>div {height:auto}
+  .variant figcaption {margin-top:18px}
+  .variant p {margin-top:6px}
+  .scene {aspect-ratio:1.19}
+  .scene .device {width:34%; padding:.44%; top:21%}
+  .scene .atividades {left:0}
+  .scene .lista {right:0}
+  .scene .inicio-dark {width:38.5%; left:30.75%; top:9%}
+  .chapter {margin-top:60px; padding-top:34px}
+  header span {display:none}
+  header,footer {min-height:66px; font-size:.9rem}
+  nav {gap:18px}
+  footer {min-height:96px}
+  .back,footer a {gap:6px}
+  .arrow {width:18px}
+  .gallery {gap:28px 5%}
+  .shot span {font-size:.88rem; margin-top:12px}
+}
+@media(max-width:370px) {
+  footer,.shot span {font-size:.8rem}
+  .shot svg {width:14px}
+  .variant {padding-inline:12px}
+  .token i {width:25px; height:25px; border-radius:6px}
+}

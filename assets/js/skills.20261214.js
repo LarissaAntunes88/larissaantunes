@@ -1,46 +1,57 @@
-/* Keep the full list readable without JavaScript, including deep links from a CV. */
+/* Both levels are native disclosures. Start with every topic collapsed. */
 (() => {
   const panel = document.getElementById('habilidades');
-  const opener = document.getElementById('skills-open');
-  if (!panel || !opener) return;
-  const closeButtons = panel.querySelectorAll('.skills-close');
-  const targetFor = hash => {
-    const el = document.getElementById(hash.slice(1));
-    return el && panel.contains(el) ? el : null;
+  if (!panel) return;
+  const areas = [...panel.querySelectorAll('.skill-area')];
+  const targetFor = hash => hash === '#' + panel.id ? panel : areas.find(area => hash === '#' + area.id);
+  const clearHash = () => history.replaceState(null, '', location.pathname + location.search);
+  const closeOthers = active => {
+    for (const area of areas) if (area !== active) area.open = false;
   };
-  function expand(open) {
-    if (open) panel.removeAttribute('hidden');
-    else panel.setAttribute('hidden', 'onbeforematch' in panel ? 'until-found' : '');
-    opener.setAttribute('aria-expanded', String(open));
-  }
-  function reveal(target) {
-    expand(true);
-    target.tabIndex = -1;
-    target.focus({preventScroll:true});
-  }
-  panel.addEventListener('beforematch', () => expand(true));
-  expand(Boolean(targetFor(location.hash)));
-  closeButtons.forEach(button => {
-    button.hidden = false;
-    button.addEventListener('click', () => {
-      expand(false);
-      if (targetFor(location.hash)) history.replaceState(null, '', location.pathname + location.search);
-      opener.focus({preventScroll:true});
-      opener.scrollIntoView({block:'center'});
-    });
+
+  panel.addEventListener('toggle', () => {
+    if (panel.open) return;
+    closeOthers();
+    if (targetFor(location.hash)) clearHash();
   });
-  // Reveal first so the site's menu and smooth scrolling can measure the target.
+  for (const area of areas) {
+    area.addEventListener('toggle', () => {
+      if (!area.open) {
+        if (targetFor(location.hash) === area) clearHash();
+        return;
+      }
+      closeOthers(area); // Also support browsers without details[name].
+      // Closing a tall preceding topic can move the new heading off screen.
+      const rect = area.getBoundingClientRect();
+      if (rect.top < 76 || rect.top > innerHeight - 120) area.scrollIntoView({block:'start'});
+    });
+  }
+
+  function reveal(target) {
+    panel.open = true;
+    closeOthers(target);
+    if (target !== panel) target.open = true;
+  }
+  // Reveal before the main menu or an in-page link measures the destination.
   document.addEventListener('click', event => {
     const link = event.target.closest('a[href^="#"]');
     if (!link || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey || event.button !== 0) return;
     const target = targetFor(link.hash);
-    if (target) reveal(target);
+    if (!target) return;
+    reveal(target);
+    target.querySelector('summary').focus({preventScroll:true});
+    if (target === panel) return;
+    event.preventDefault();
+    if (location.hash !== link.hash) history.pushState(null, '', link.hash);
+    target.scrollIntoView({block:'start'});
   }, true);
-  window.addEventListener('hashchange', () => {
+
+  function route() {
     const target = targetFor(location.hash);
-    if (target && panel.hasAttribute('hidden')) {
-      reveal(target);
-      target.scrollIntoView();
-    }
-  });
+    if (!target) return;
+    reveal(target);
+    target.scrollIntoView({block:'start'});
+  }
+  window.addEventListener('hashchange', route);
+  route();
 })();
