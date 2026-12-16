@@ -171,3 +171,12 @@
   .exp li { grid-template-columns:83px minmax(0,1fr); column-gap:12px }
   .exp .e-y { font-size:.85rem }
 }
+
+/* Career and education aligned with the application resume. */
+.exp .e-y{line-height:1.55}
+.exp .e-range{display:block}
+.exp .e-detail{display:block;margin-top:5px;font-size:.82em;line-height:1.5;color:var(--ink-2)}
+.education{list-style:none;padding:0;margin:0;max-width:62ch}
+.education li+li{margin-top:18px}
+.education li>span,.education li>small{display:block}
+.education li>small{font-size:.85em;line-height:1.6;color:var(--ink-2);margin-top:4px}
