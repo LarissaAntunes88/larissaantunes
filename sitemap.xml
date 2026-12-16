@@ -65,4 +65,20 @@
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
+  <url>
+    <loc>https://larissa.s3tor.com/dagat/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://larissa.s3tor.com/dagat/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://larissa.s3tor.com/en/dagat/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://larissa.s3tor.com/dagat/"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://larissa.s3tor.com/en/dagat/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://larissa.s3tor.com/dagat/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://larissa.s3tor.com/en/dagat/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://larissa.s3tor.com/dagat/"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
 </urlset>
